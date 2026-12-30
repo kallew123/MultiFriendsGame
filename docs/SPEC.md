@@ -5,7 +5,7 @@
 | Versão do SPEC | 1.1 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação, passo 1 de 8 concluído. Próximo: passo 2 |
+| Etapa atual | Etapa 3 – Implementação, passo 2 de 8 concluído. Próximo: passo 3 (Impostor) |
 
 Plano de implementação: `docs/PLANO.md`.
 

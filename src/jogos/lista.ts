@@ -1,12 +1,16 @@
 import type { ComponentType } from 'preact';
 import { EmConstrucao } from './em-construcao';
 
+export interface PropsJogo {
+  jogadores: readonly string[];
+}
+
 export interface Jogo {
   id: string;
   nome: string;
   emoji: string;
   descricao: string;
-  Tela: ComponentType;
+  Tela: ComponentType<PropsJogo>;
 }
 
 /** Jogos do menu. Para incluir outro, basta acrescentar um item. */

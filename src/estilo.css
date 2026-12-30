@@ -4,6 +4,8 @@
   --cartao: #252136;
   --texto: #f4f1fb;
   --texto-suave: #b8b1cc;
+  --destaque: #7c4dff;
+  --erro: #ff8a9b;
   font-family: system-ui, sans-serif;
 }
 
@@ -63,4 +65,94 @@ button {
 
 .emoji {
   font-size: 2rem;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.principal {
+  padding: 0 1.25rem;
+  background: var(--destaque);
+  font-weight: 600;
+}
+
+.largo {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.cadastro {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* 1rem ou mais evita o zoom automático do iPhone ao tocar no campo. */
+input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--texto-suave);
+  border-radius: 0.75rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+}
+
+.erro {
+  color: var(--erro);
+}
+
+.lista {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1rem;
+  border-radius: 0.75rem;
+  background: var(--cartao);
+}
+
+.lista button {
+  min-width: 3rem;
+}
+
+.passagem {
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* Altura fixa: o botão não sai de baixo do dedo quando o segredo aparece. */
+.segredo {
+  display: grid;
+  place-items: center;
+  height: 14rem;
+  overflow: auto;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--cartao);
+  font-size: 1.5rem;
+}
+
+.segredo,
+.segurar {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.segurar {
+  min-height: 6rem;
+  touch-action: none;
 }
