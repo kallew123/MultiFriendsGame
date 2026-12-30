@@ -67,6 +67,66 @@ export const HISTORIAS: readonly Historia[] = [
       'A tarde toda, o cachorro latiu para o avô, que cochilava na poltrona. Só na hora do jantar a família entendeu.',
       'O avô não estava cochilando. Tinha morrido logo depois do almoço, e só o cachorro percebeu.',
     ],
+    [
+      'Todo dia no banco',
+      'Jorge vai ao banco todas as tardes há dez anos. Nunca depositou, nunca sacou, e o gerente nem sabe quem ele é.',
+      'É o banco da praça. Ele senta lá para dar milho aos pombos.',
+    ],
+    [
+      'Duas mangas',
+      'Com fome e com calor, Zeca cortou duas mangas. Continuou com a mesma fome, mas o calor passou.',
+      'Eram as mangas da camisa.',
+    ],
+    [
+      'Acabou a bateria',
+      'Acabou a bateria do Léo, e o prédio inteiro comemorou.',
+      'Era a bateria de tocar. Ele vendeu o instrumento, e os vizinhos finalmente dormiram.',
+    ],
+    [
+      'Direto para o canto',
+      'A professora mandou Rita para o canto. Meses depois, Rita voltou com um troféu.',
+      'Era a aula de canto. Rita ganhou o concurso de música da escola.',
+    ],
+    [
+      'As covas de Anselmo',
+      'Seu Anselmo abre vinte covas por dia. Nunca foi a um enterro.',
+      'Ele é agricultor. As covas são para plantar mudas.',
+    ],
+    [
+      'O ladrão da geladeira',
+      'Beto mora sozinho, e toda noite sumia comida da geladeira. Ele instalou uma câmera, viu o culpado e morreu de vergonha.',
+      'Era ele mesmo. Beto é sonâmbulo.',
+    ],
+    [
+      'Um homem na cama',
+      'Ela acordou e viu um homem de boca aberta, imóvel, ao lado dela. Suspirou e foi fazer café.',
+      'Era o marido, dormindo. Pelo menos daquela vez ele não estava roncando.',
+    ],
+    [
+      'Os óculos sumiram',
+      'Dona Zuleica procurou os óculos pela casa inteira durante uma hora. A família toda sabia onde estavam, e ninguém disse nada.',
+      'Estavam na cabeça dela. A família estava ocupada filmando.',
+    ],
+    [
+      'Cliente perfeito',
+      'O cliente preferido do barbeiro não reclama, não puxa assunto e nem se mexe. Também nunca volta.',
+      'O barbeiro trabalha em uma funerária.',
+    ],
+    [
+      'Casou com outra',
+      'Sônia viu o homem que mais amava se casar com outra. Chorou, aplaudiu e ainda pagou a festa.',
+      'Era o casamento do filho dela.',
+    ],
+    [
+      'Elevador parado',
+      'O elevador parou entre dois andares. Cinco pessoas prenderam a respiração. A sexta fingiu que olhava o celular.',
+      'A sexta soltou um pum.',
+    ],
+    [
+      'Sorriso no caixão',
+      'Abriram o caixão, e seu Osvaldo, lá dentro, sorriu e disse: “Gostei. Vou levar”.',
+      'Ele estava na funerária escolhendo o próprio caixão, e fez questão de experimentar.',
+    ],
   ]),
   ...historias('medio', [
     [
@@ -129,6 +189,71 @@ export const HISTORIAS: readonly Historia[] = [
       'Faltou luz, e Vera desceu a escada contando os degraus, como sempre: doze. Naquela noite ela contou treze e gritou.',
       'O “degrau” a mais era o corpo do marido, que tinha caído da escada no escuro.',
     ],
+    [
+      'A mais votada',
+      'Em São Paulo, ela teve cerca de cem mil votos para vereadora, mais que qualquer outro candidato. Nunca fez uma promessa e nem soube que concorria.',
+      'Caso real, de 1959. Era Cacareco, uma rinoceronte de zoológico. O povo votou nela em protesto contra os políticos, e os votos foram anulados.',
+    ],
+    [
+      'Ela e os navios',
+      'O navio em que ela trabalhava bateu. O seguinte afundou. Anos depois, outro também. Ela morreu aos 83 anos, do coração.',
+      'Caso real. Violet Jessop trabalhou em três navios irmãos: o Olympic, que bateu em outro navio, o Titanic e o Britannic. Sobreviveu a tudo.',
+    ],
+    [
+      'Loja de grama',
+      'A loja só vendia grama, mas de lá saíam sacos e mais sacos de terra. Quando alguém estranhou, os donos já tinham sumido.',
+      'Caso real, de 2005. Em Fortaleza, a loja de grama sintética era fachada: a quadrilha cavou um túnel de cerca de 80 metros até o Banco Central e levou mais de 160 milhões de reais.',
+    ],
+    [
+      'Perdeu a cabeça',
+      'Em 1945, Mike perdeu a cabeça. Viveu mais um ano e meio, ficou famoso e deu um bom dinheiro ao dono.',
+      'Caso real. Mike era um frango dos Estados Unidos. O corte deixou parte do cérebro, e o dono o alimentava com um conta-gotas direto na garganta.',
+    ],
+    [
+      'Cabo exemplar',
+      'O soldado carregou munição na batalha e foi promovido a cabo. Terminada a guerra, foi morar em um zoológico.',
+      'Caso real. Wojtek era um urso adotado por soldados poloneses na Segunda Guerra. Ele foi alistado de verdade, para poder embarcar com a tropa.',
+    ],
+    [
+      'A herança',
+      'O velho avisou: a herança iria para quem mais chorasse no enterro dele. Quem ganhou chorou mais ainda no dia seguinte.',
+      'A herança eram só dívidas.',
+    ],
+    [
+      'A assistente do mágico',
+      'Na sexta, o mágico serrou a assistente ao meio. Na segunda, contratou outra.',
+      'O truque deu certo. É que ela ganhou na loteria no fim de semana e pediu demissão.',
+    ],
+    [
+      'Tempero da vovó',
+      'A família passou um mês elogiando o tempero novo da avó. Quando descobriram o que era, mandaram rezar uma missa.',
+      'A avó, que enxerga mal, pegou o pote errado na prateleira. Eram as cinzas do avô.',
+    ],
+    [
+      'Noventa quilos',
+      'Cláudia perdeu noventa quilos em uma única tarde. Os médicos não tiveram nada a ver com isso.',
+      'Ela assinou o divórcio. O marido pesava noventa quilos.',
+    ],
+    [
+      'Nenhuma reclamação',
+      'Em vinte anos dobrando paraquedas, Nestor nunca ouviu uma reclamação. Mesmo assim, a polícia fechou a escola dele.',
+      'Quem recebia um paraquedas com defeito não voltava para reclamar.',
+    ],
+    [
+      'Ladrão de bom coração',
+      'O ladrão arrombou a casa de Túlio, olhou cada cômodo e foi embora. Túlio acordou cinquenta reais mais rico.',
+      'A casa estava tão vazia que o ladrão ficou com pena e deixou uma nota na mesa.',
+    ],
+    [
+      'Música no enterro',
+      'No meio do enterro, começou a tocar uma música dentro do caixão. A viúva olhou para o próprio celular e caiu na risada.',
+      'O morto foi enterrado com o telefone no bolso, e ela tinha ligado para ele sem querer, ao sentar em cima do aparelho.',
+    ],
+    [
+      'A voz na estrada',
+      'De madrugada, sozinho no carro, Renan ouviu uma mulher mandar que ele voltasse. Ele obedeceu na hora. Nunca viu o rosto dela.',
+      'Era a voz do GPS. Ele tinha errado a entrada.',
+    ],
   ]),
   ...historias('dificil', [
     [
@@ -190,6 +315,66 @@ export const HISTORIAS: readonly Historia[] = [
       'Louça lavada',
       'De madrugada, um estranho entrou na casa de Joana, lavou toda a louça, não levou nada e foi embora na ponta dos pés.',
       'Era um vizinho bêbado que errou de casa, porque todas na rua são iguais. Ele lavou a louça para a esposa não brigar por ele ter chegado tarde.',
+    ],
+    [
+      'Guerra perdida',
+      'O exército foi para a guerra com metralhadoras. O inimigo não tinha armas, nem comandante, nem sabia que havia guerra. Mesmo assim, o exército desistiu.',
+      'Caso real, de 1932. A Austrália mandou soldados acabar com os emas-australianos que destruíam as plantações. As aves se espalhavam e corriam demais, e a operação fracassou.',
+    ],
+    [
+      'O plano azedo',
+      'Ele assaltou dois bancos no mesmo dia, sem máscara, certo de que nenhuma câmera o veria. O segredo do plano estava na fruteira.',
+      'Caso real, de 1995, nos Estados Unidos. Ele passou suco de limão no rosto. Como o limão serve de tinta invisível, achou que ficaria invisível também. Ao ser preso, disse: “Mas eu usei o limão!”',
+    ],
+    [
+      'Contando ao chefe',
+      'Ele tentava explicar ao chefe que um único clarão tinha destruído uma cidade inteira. Antes de terminar, a sala ficou toda branca.',
+      'Caso real, de 1945. Tsutomu Yamaguchi estava em Hiroshima a trabalho quando a bomba caiu. Voltou para casa, em Nagasaki, e viu a segunda. Sobreviveu às duas e morreu aos 93 anos.',
+    ],
+    [
+      'Caminhada de onze dias',
+      'Aos 17 anos, ela caiu de três mil metros, sem paraquedas. Depois caminhou por onze dias.',
+      'Caso real, de 1971. O avião de Juliane Koepcke se partiu em uma tempestade sobre a Amazônia peruana. Ela caiu presa à fileira de poltronas, a mata amorteceu a queda, e ela andou até encontrar ajuda.',
+    ],
+    [
+      'A onda',
+      'Uma onda enorme varreu a rua e matou 21 pessoas. Não era do mar, nem de um rio, nem tinha água.',
+      'Caso real, de 1919. Em Boston, um tanque gigante de melaço estourou, e a onda doce e grudenta arrastou tudo pelo caminho.',
+    ],
+    [
+      'Ninguém para de dançar',
+      'A cidade montou um palco e contratou músicos para centenas de pessoas dançarem. Ninguém ali estava se divertindo.',
+      'Caso real, de 1518. Em Estrasburgo, muita gente começou a dançar sem conseguir parar. As autoridades acharam que dançar mais curaria. Só piorou, e há relatos de mortes. Até hoje não se sabe a causa.',
+    ],
+    [
+      'Ele não acreditou',
+      'O alarme era claro, o sistema era novo, e o trabalho dele era avisar. Ele decidiu que era engano. Talvez você esteja vivo por isso.',
+      'Caso real, de 1983. Os satélites soviéticos mostraram mísseis nucleares vindo dos Estados Unidos. O oficial Stanislav Petrov julgou que era alarme falso. Era só o reflexo do sol nas nuvens.',
+    ],
+    [
+      'Casa assombrada',
+      'Toda noite, a família ouvia passos, portas batendo e vozes de estranhos. Um padre veio benzer a casa, e a família desapareceu.',
+      'Os fantasmas eram a família. Os passos e as vozes eram dos novos moradores, que chamaram o padre.',
+    ],
+    [
+      'A prova viva',
+      'Edson ia ser condenado por matar a esposa quando ela entrou andando no tribunal. Ele foi solto e, dez minutos depois, preso de novo.',
+      'A mulher era a irmã gêmea da esposa, paga por ele. O plano só não contava com a mãe das duas, que estava na plateia e sabia quem era quem.',
+    ],
+    [
+      'Última refeição',
+      'O condenado à morte pôde escolher a última refeição. Pediu uma fruta simples e barata, e viveu mais oito anos.',
+      'Ele pediu uma jaca da muda que tinha acabado de plantar no pátio. Tiveram que esperar a árvore crescer e dar fruto.',
+    ],
+    [
+      'Uma hora atrasada',
+      'Um homem atrasou em uma hora, escondido, todos os relógios da casa. Por causa disso, a esposa não morreu naquele dia.',
+      'Ele só queria mais tempo para preparar uma festa surpresa. Ela perdeu o ônibus de sempre, que caiu da ponte.',
+    ],
+    [
+      'O herói do jogo',
+      'O goleiro levou sete gols em uma final. Saiu do estádio carregado nos ombros da torcida, que gritava o nome dele.',
+      'Era a torcida do outro time.',
     ],
   ]),
 ];
