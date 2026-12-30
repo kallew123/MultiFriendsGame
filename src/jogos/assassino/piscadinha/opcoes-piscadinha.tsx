@@ -1,13 +1,9 @@
-import { Contador, Fichas, Interruptor } from '../../../componentes/opcoes';
-import { maximoAssassinos, maximoEspeciais, type VotoEmInocente } from '../comum';
+import { Contador, Interruptor } from '../../../componentes/opcoes';
+import { maximoAssassinos, maximoEspeciais } from '../comum';
+import { OpcaoVotoEmInocente } from '../opcao-voto-em-inocente';
 import { type Config, validar } from './regras';
 
 const MAXIMO_MINUTOS = 15;
-
-const VOTO_EM_INOCENTE: readonly { valor: VotoEmInocente; nome: string }[] = [
-  { valor: 'continua', nome: 'O jogo continua' },
-  { valor: 'assassinoVence', nome: 'Assassino vence' },
-];
 
 interface Props {
   config: Config;
@@ -58,11 +54,9 @@ export function OpcoesPiscadinha({ config, totalJogadores, aoMudar, aoComecar }:
             ligado={config.emergencia}
             aoMudar={(emergencia) => mudar({ emergencia })}
           />
-          <Fichas
-            titulo="Se votarem em um inocente"
-            opcoes={VOTO_EM_INOCENTE}
-            selecionadas={[config.votoEmInocente]}
-            aoTocar={(votoEmInocente) => mudar({ votoEmInocente })}
+          <OpcaoVotoEmInocente
+            valor={config.votoEmInocente}
+            aoMudar={(votoEmInocente) => mudar({ votoEmInocente })}
           />
         </>
       )}

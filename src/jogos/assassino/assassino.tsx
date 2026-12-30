@@ -1,6 +1,7 @@
 import { Fichas } from '../../componentes/opcoes';
 import { useSessao } from '../../nucleo/sessao';
 import type { PropsJogo } from '../lista';
+import { CidadeDorme } from './cidade-dorme/cidade-dorme';
 import { Piscadinha } from './piscadinha/piscadinha';
 
 type Modo = 'piscadinha' | 'cidadeDorme';
@@ -14,11 +15,6 @@ export function Assassino({ jogadores }: PropsJogo) {
   const [modo, setModo] = useSessao<Modo>('assassino.modo', 'piscadinha');
   const seletor = <Fichas titulo="Modo" opcoes={MODOS} selecionadas={[modo]} aoTocar={setModo} />;
 
-  if (modo === 'piscadinha') return <Piscadinha jogadores={jogadores} seletorDeModo={seletor} />;
-  return (
-    <>
-      {seletor}
-      <p>Em construção.</p>
-    </>
-  );
+  const Tela = modo === 'piscadinha' ? Piscadinha : CidadeDorme;
+  return <Tela jogadores={jogadores} seletorDeModo={seletor} />;
 }

@@ -3,9 +3,10 @@ import { useState } from 'preact/hooks';
 import { PassarCelular } from '../../../componentes/passar-celular';
 import { useSessao } from '../../../nucleo/sessao';
 import type { PropsJogo } from '../../lista';
+import { Resultado } from '../resultado';
+import { TextoEvento } from './evento';
 import { OpcoesPiscadinha } from './opcoes-piscadinha';
 import { type Config, criarPartida, type Papel, type Partida } from './regras';
-import { Resultado } from './resultado';
 import { Rodada } from './rodada';
 
 const CONFIG_PADRAO: Config = {
@@ -25,6 +26,12 @@ const INSTRUCOES: Record<Papel, { titulo: string; texto: string }> = {
     texto: 'Viu quem piscou? Fale "Preso em nome da lei!". Se errar, você também sai.',
   },
   cidadao: { titulo: 'Você é cidadão.', texto: 'Se piscarem para você, abaixe a cabeça.' },
+};
+
+const NOMES_DOS_PAPEIS: Record<Papel, string> = {
+  assassino: 'Assassino',
+  xerife: 'Xerife',
+  cidadao: 'Cidadão',
 };
 
 type Fase = 'opcoes' | 'passagem' | 'preparacao' | 'partida';
@@ -80,7 +87,17 @@ export function Piscadinha({ jogadores, seletorDeModo }: Props) {
   }
 
   if (partida.vencedor) {
-    return <Resultado partida={partida} aoRepetir={comecar} aoMudarOpcoes={() => setFase('opcoes')} />;
+    return (
+      <Resultado
+        vencedor={partida.vencedor}
+        papeis={partida.papeis}
+        nomesDosPapeis={NOMES_DOS_PAPEIS}
+        aoRepetir={comecar}
+        aoMudarOpcoes={() => setFase('opcoes')}
+      >
+        {partida.ultimoEvento && <TextoEvento evento={partida.ultimoEvento} />}
+      </Resultado>
+    );
   }
   return <Rodada partida={partida} aoMudar={setPartida} />;
 }

@@ -1,6 +1,6 @@
 interface PropsFichas<T extends string> {
   titulo: string;
-  opcoes: readonly { valor: T; nome: string }[];
+  opcoes: readonly { valor: T; nome: string; indisponivel?: boolean }[];
   selecionadas: readonly T[];
   aoTocar: (valor: T) => void;
 }
@@ -10,10 +10,11 @@ export function Fichas<T extends string>({ titulo, opcoes, selecionadas, aoTocar
   return (
     <fieldset class="fichas">
       <legend>{titulo}</legend>
-      {opcoes.map(({ valor, nome }) => (
+      {opcoes.map(({ valor, nome, indisponivel }) => (
         <button
           key={valor}
           type="button"
+          disabled={indisponivel}
           aria-pressed={selecionadas.includes(valor)}
           onClick={() => aoTocar(valor)}
         >

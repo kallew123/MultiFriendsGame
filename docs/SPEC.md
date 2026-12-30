@@ -2,10 +2,10 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.8 |
+| Versão do SPEC | 1.9 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação: passos 1, 2, 3, 4 e 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: passo 5 (Cidade dorme), após o usuário testar a Piscadinha |
+| Etapa atual | Etapa 3 – Implementação: passos 1 a 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: repaginar o visual (parte do passo 8), a pedido do usuário; depois o conteúdo do Impostor |
 
 Plano de implementação: `docs/PLANO.md`.
 
@@ -101,6 +101,9 @@ Abre por um link, sem instalar nem criar conta.
 - **Vários assassinos:** morre o mais escolhido; em empate, sorteio entre os empatados.
 - **Fim da rodada:** texto contando o que aconteceu, depois tempo de discussão e votação.
 - **Votação (opção):** secreta no celular, ou presencial, com botão "Descoberto" e escolha do votado.
+- **Escolhas:** só o assassino é obrigado a escolher; os demais podem tocar em "Ninguém". Assassino não ataca outro assassino.
+- **Votação secreta:** "Ninguém" conta como voto; não se vota em si mesmo.
+- **Revelar papel desligado:** o texto lista quem saiu, sem o motivo, que entregaria o papel.
 - **Vitória do assassino:** assassinos vivos ≥ demais vivos.
 - **Opções:** nº de cada papel, tempo de discussão, tipo de votação, revelar papel de quem sai (padrão: sim).
 

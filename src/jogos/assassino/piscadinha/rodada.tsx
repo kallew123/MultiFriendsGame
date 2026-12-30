@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { Cronometro } from '../../../componentes/cronometro';
-import { Fichas } from '../../../componentes/opcoes';
+import { VotacaoPresencial } from '../votacao-presencial';
 import { TextoEvento } from './evento';
 import {
   acabarTempoDeJogo,
@@ -53,7 +53,7 @@ export function Rodada({ partida, aoMudar }: Props) {
         </>
       ) : (
         <>
-          {!emJogo && <Votacao partida={partida} aoMudar={mudar} />}
+          {!emJogo && <VotacaoPresencial nomes={ativos(partida)} aoVotar={(votado) => mudar(votar(partida, votado))} />}
           {emJogo && config.votacao && config.emergencia && (
             <button
               type="button"
@@ -69,32 +69,5 @@ export function Rodada({ partida, aoMudar }: Props) {
         </>
       )}
     </section>
-  );
-}
-
-const comoOpcoes = (nomes: readonly string[]) => nomes.map((nome) => ({ valor: nome, nome }));
-
-function Votacao({ partida, aoMudar }: Props) {
-  const [votado, setVotado] = useState<string | null>(null);
-  return (
-    <>
-      <Fichas
-        titulo="Quem foi o mais votado?"
-        opcoes={comoOpcoes(ativos(partida))}
-        selecionadas={votado ? [votado] : []}
-        aoTocar={setVotado}
-      />
-      <button
-        type="button"
-        class="principal"
-        disabled={!votado}
-        onClick={() => aoMudar(votar(partida, votado))}
-      >
-        Confirmar votado
-      </button>
-      <button type="button" onClick={() => aoMudar(votar(partida, null))}>
-        Empate: ninguém sai
-      </button>
-    </>
   );
 }

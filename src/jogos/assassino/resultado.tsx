@@ -1,29 +1,27 @@
-import { TextoEvento } from './evento';
-import type { Papel, Partida } from './regras';
+import type { ComponentChildren } from 'preact';
+import type { Vencedor } from './comum';
 
-const NOMES: Record<Papel, string> = {
-  assassino: 'Assassino',
-  xerife: 'Xerife',
-  cidadao: 'Cidadão',
-};
-
-interface Props {
-  partida: Partida;
+interface Props<P extends string> {
+  vencedor: Vencedor;
+  papeis: ReadonlyMap<string, P>;
+  nomesDosPapeis: Record<P, string>;
+  /** O que aconteceu por último. */
+  children?: ComponentChildren;
   aoRepetir: () => void;
   aoMudarOpcoes: () => void;
 }
 
-export function Resultado({ partida, aoRepetir, aoMudarOpcoes }: Props) {
-  const { papeis, ultimoEvento, vencedor } = partida;
+export function Resultado<P extends string>(props: Props<P>) {
+  const { vencedor, papeis, nomesDosPapeis, children, aoRepetir, aoMudarOpcoes } = props;
   return (
     <section class="passagem">
       <h2>{vencedor === 'povo' ? 'O povo venceu!' : 'O assassino venceu!'}</h2>
-      {ultimoEvento && <TextoEvento evento={ultimoEvento} />}
+      {children}
       <ul class="lista papeis">
         {[...papeis].map(([nome, papel]) => (
           <li key={nome}>
             <span>{nome}</span>
-            <strong>{NOMES[papel]}</strong>
+            <strong>{nomesDosPapeis[papel]}</strong>
           </li>
         ))}
       </ul>
