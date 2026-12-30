@@ -37,17 +37,21 @@ body {
 }
 
 .tema-impostor {
-  --fundo: linear-gradient(135deg, #000 15%, #3a3a3a 50%, #000 85%);
-  --cartao: #2b2a28;
-  --destaque: #e4d9c0;
-  --sobre-destaque: #14120e;
+  --fundo: linear-gradient(135deg, #1d0808 15%, #4a1212 50%, #1d0808 85%);
+  --chao: #e0a136;
+  --painel: rgb(34 10 10 / 0.86);
+  --cartao: #5c1d1d;
+  --destaque: #eeb04a;
+  --sobre-destaque: #2a0d0d;
 }
 
 .tema-assassino {
-  --fundo: linear-gradient(160deg, #000 10%, #5a0000);
-  --cartao: #3d1414;
-  --destaque: #c00000;
-  --sobre-destaque: #fff;
+  --fundo: linear-gradient(160deg, #14102a 10%, #3d2547);
+  --chao: #5f4d66;
+  --painel: rgb(22 15 40 / 0.84);
+  --cartao: #44335f;
+  --destaque: #e58269;
+  --sobre-destaque: #24101a;
 }
 
 .tema-historias {
@@ -111,6 +115,60 @@ button {
   position: relative;
   overflow: hidden;
   background: #dfeff3;
+}
+
+/*
+ * O fundo rola junto com a página, para o conteúdo não passar por cima do título.
+ * --escala: largura do desenho em relação à coluna; o que sobra dos lados é cortado,
+ * mas o título (de 13% a 88% do desenho) sempre cabe.
+ */
+.cenario {
+  --escala: 1.24;
+  --coluna: min(100vw, 30rem);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: var(--coluna);
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--chao);
+}
+
+.cenario-imagem {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--coluna) * var(--escala));
+  aspect-ratio: 1414 / 2000;
+  transform: translateX(-50%);
+  /* O fim do desenho se mistura ao chão. */
+  mask-image: linear-gradient(#000 88%, transparent);
+}
+
+.cenario-fundo {
+  width: 100%;
+  height: 100%;
+}
+
+.olhos {
+  position: absolute;
+}
+
+/* O segundo par aparece e some: os olhos vão de um lado para o outro. */
+.olhos + .olhos {
+  animation: olhar 3s step-end infinite;
+}
+
+/* Começa logo abaixo dos olhos desenhados (29% da altura do fundo). */
+.painel {
+  margin-top: calc(min(100vw, 30rem) * 1.24 * 0.43 - 3.1rem);
+  padding: 1rem;
+  border-radius: 1.25rem;
+  background: var(--painel);
+}
+
+.painel h2 {
+  margin: 0;
 }
 
 /* Em telas muito altas o desenho encolhe para o nome do jogo não ser cortado. */
@@ -215,14 +273,33 @@ h1 .arte {
   right: 1rem;
   width: 3rem;
   border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
 }
 
-/* No menu fica mais alto e menor, para não cobrir o nome do jogo. */
-.palco + .som {
+/* Com título desenhado, os botões do topo ficam mais altos e menores, para não cobri-lo. */
+.palco + .som,
+.pagina:has(.cenario) + .som {
   top: max(0.4rem, env(safe-area-inset-top));
   right: 0.5rem;
   width: 2.5rem;
   min-height: 2.5rem;
+}
+
+.cenario + main {
+  padding-top: max(0.4rem, env(safe-area-inset-top));
+}
+
+.cenario + main .voltar {
+  min-height: 2.5rem;
+}
+
+@keyframes olhar {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes flutuar {

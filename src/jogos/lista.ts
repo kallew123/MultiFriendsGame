@@ -1,5 +1,16 @@
 import type { ComponentType } from 'preact';
 import type { Arte } from '../componentes/arte-jogo';
+import type { DadosCenario } from '../componentes/cenario';
+import cenarioAssassino from '../imagens/cenario-assassino.webp';
+import cortinaDireitaAssassino from '../imagens/cortina-assassino-direita.webp';
+import cortinaEsquerdaAssassino from '../imagens/cortina-assassino-esquerda.webp';
+import olhosAAssassino from '../imagens/olhos-assassino-a.webp';
+import olhosBAssassino from '../imagens/olhos-assassino-b.webp';
+import cenarioMentiroso from '../imagens/cenario-mentiroso.webp';
+import cortinaDireitaMentiroso from '../imagens/cortina-mentiroso-direita.webp';
+import cortinaEsquerdaMentiroso from '../imagens/cortina-mentiroso-esquerda.webp';
+import olhosAMentiroso from '../imagens/olhos-mentiroso-a.webp';
+import olhosBMentiroso from '../imagens/olhos-mentiroso-b.webp';
 import faca from '../imagens/faca.webp';
 import fantasma from '../imagens/fantasma.webp';
 import fantasminha from '../imagens/fantasminha.webp';
@@ -23,6 +34,8 @@ export interface Jogo {
   id: string;
   nome: string;
   arte: Arte;
+  /** Sem cenário, a tela do jogo usa só as cores do tema. */
+  cenario?: DadosCenario;
   Tela: ComponentType<PropsJogo>;
 }
 
@@ -39,6 +52,11 @@ export const JOGOS: readonly Jogo[] = [
         { imagem: mascaras, esquerda: 82, topo: 15, largura: 34 },
       ],
     },
+    cenario: {
+      fundo: cenarioMentiroso,
+      cortinas: [cortinaEsquerdaMentiroso, cortinaDireitaMentiroso],
+      olhos: { imagens: [olhosAMentiroso, olhosBMentiroso], esquerda: 35.29, topo: 18.75, largura: 28.64 },
+    },
     Tela: Impostor,
   },
   {
@@ -51,6 +69,11 @@ export const JOGOS: readonly Jogo[] = [
         { imagem: faca, esquerda: -17, topo: -62, largura: 50 },
         { imagem: xerife, esquerda: 81, topo: -72, largura: 25 },
       ],
+    },
+    cenario: {
+      fundo: cenarioAssassino,
+      cortinas: [cortinaEsquerdaAssassino, cortinaDireitaAssassino],
+      olhos: { imagens: [olhosAAssassino, olhosBAssassino], esquerda: 36.14, topo: 16.75, largura: 27.72 },
     },
     Tela: Assassino,
   },

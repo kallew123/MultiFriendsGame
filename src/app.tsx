@@ -2,6 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { ArteJogo } from './componentes/arte-jogo';
 import { CadastroJogadores } from './componentes/cadastro-jogadores';
+import { Cenario, Cortinas, type DadosCenario } from './componentes/cenario';
 import cortinaDireita from './imagens/cortina-direita.webp';
 import cortinaEsquerda from './imagens/cortina-esquerda.webp';
 import { JOGOS, type Jogo } from './jogos/lista';
@@ -44,8 +45,11 @@ function Telas() {
 
   return (
     <Pagina
-      titulo={<ArteJogo arte={tela.arte} nome={tela.nome} id={tela.id} />}
+      titulo={
+        tela.cenario ? tela.nome : <ArteJogo arte={tela.arte} nome={tela.nome} id={tela.id} />
+      }
       tema={tela.id}
+      cenario={tela.cenario}
       aoVoltar={voltar}
     >
       <tela.Tela jogadores={jogadores} />
@@ -56,19 +60,22 @@ function Telas() {
 interface PropsPagina {
   titulo: ComponentChildren;
   tema: string;
+  /** Já traz um título desenhado, então o da página fica só para leitores de tela. */
+  cenario?: DadosCenario;
   aoVoltar: () => void;
   children: ComponentChildren;
 }
 
-function Pagina({ titulo, tema, aoVoltar, children }: PropsPagina) {
+function Pagina({ titulo, tema, cenario, aoVoltar, children }: PropsPagina) {
   return (
     <div class={`pagina tema-${tema}`}>
+      {cenario && <Cenario {...cenario} />}
       <main>
         <button type="button" class="voltar" onClick={aoVoltar}>
           ← Menu
         </button>
-        <h1>{titulo}</h1>
-        {children}
+        <h1 class={cenario && 'so-leitor'}>{titulo}</h1>
+        {cenario ? <div class="painel">{children}</div> : children}
       </main>
     </div>
   );
@@ -83,8 +90,7 @@ function Menu({ totalJogadores, aoEscolher }: PropsMenu) {
   return (
     <main class="palco">
       <div class="fundo" aria-hidden="true">
-        <img class="cortina" src={cortinaEsquerda} alt="" />
-        <img class="cortina direita" src={cortinaDireita} alt="" />
+        <Cortinas imagens={[cortinaEsquerda, cortinaDireita]} />
       </div>
       <div class="cena">
         {/* O nome já aparece desenhado no fundo. */}
