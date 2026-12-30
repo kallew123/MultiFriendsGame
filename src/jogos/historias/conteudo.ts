@@ -2,12 +2,12 @@ import type { Historia } from './regras';
 
 export const HISTORIAS: readonly Historia[] = [
   {
-    titulo: 'O último brinde',
+    titulo: 'Pia vermelha',
     dificuldade: 'facil',
     enigma:
-      'Dois irmãos dividiram a mesma jarra de suco gelado. O que bebeu depressa foi para casa. O que bebeu devagar morreu à mesa.',
+      'Rui chegou em casa e viu a pia do banheiro toda manchada de vermelho. Sorriu e disse: “Ficou lindo!”',
     solucao:
-      'O veneno estava dentro dos cubos de gelo. Quem bebeu depressa terminou antes de o gelo derreter.',
+      'A esposa tinha acabado de pintar o cabelo de vermelho. A mancha era de tinta.',
   },
   {
     titulo: 'Aplausos',
@@ -31,19 +31,19 @@ export const HISTORIAS: readonly Historia[] = [
       'O marido dormia ligado a um aparelho de respiração barulhento. Faltou luz, o aparelho parou, e foi o silêncio que a acordou.',
   },
   {
-    titulo: 'A foto de família',
+    titulo: 'Nota por nota',
     dificuldade: 'dificil',
     enigma:
-      'Sozinho em casa, Davi achou no próprio celular uma foto linda dele mesmo. Largou tudo e saiu correndo para a rua.',
+      'Uma mulher foi jogando todo o dinheiro que tinha para fora do carro, nota por nota. Foi isso que salvou a vida dela.',
     solucao:
-      'Na foto, ele estava dormindo, naquela mesma noite. Como mora sozinho, alguém tinha entrado na casa, e podia ainda estar lá.',
+      'Ela estava sequestrada, presa no porta-malas, e empurrava as notas por uma fresta. As pessoas correram para a rua para pegar o dinheiro, o trânsito parou, e a polícia chegou até o carro.',
   },
   {
-    titulo: 'Presente devolvido',
+    titulo: 'Nome errado',
     dificuldade: 'dificil',
     enigma:
-      'Lia deu ao avô o melhor presente da vida dele. No dia seguinte, ele pediu o divórcio, depois de 50 anos de casamento.',
+      'Um homem encomendou um bolo e exigiu que escrevessem errado o nome da esposa. Quando ela leu, os dois choraram de alegria.',
     solucao:
-      'O presente era um aparelho auditivo. Pela primeira vez em anos, ele ouviu o que a esposa resmungava sobre ele o dia inteiro.',
+      'Ela tinha perdido a memória em um acidente. No primeiro encontro, ele havia levado um bolo com o nome dela escrito errado. Ao ver o mesmo erro, ela se lembrou dele.',
   },
 ];

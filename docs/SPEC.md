@@ -106,6 +106,7 @@ Abre por um link, sem instalar nem criar conta.
 - **Regra:** o app só mostra o enigma e a solução. O grupo combina as próprias regras.
 - **Nada escondido:** enigma e solução aparecem juntos.
 - **Limites:** nenhum; não usa o cadastro de jogadores.
+- **Estilo:** cena curta que parece absurda, mas faz todo sentido quando se descobre um detalhe escondido.
 - **Dificuldade:** fácil, médio ou difícil, conforme o quanto a solução é fora da caixa. Aparece em cada história e serve de filtro.
 - **Tom:** leves e pesadas/sombrias misturadas, sem aviso e sem filtro.
 
