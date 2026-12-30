@@ -2,14 +2,14 @@ import { useState } from 'preact/hooks';
 import { PassarCelular } from '../../componentes/passar-celular';
 import { useSessao } from '../../nucleo/sessao';
 import type { PropsJogo } from '../lista';
-import { CATEGORIAS, CONTEUDO } from './conteudo';
+import { CATEGORIAS_LIVRES, CONTEUDO } from './conteudo';
 import { OpcoesImpostor } from './opcoes-impostor';
 import { type Config, criarPartida, type Partida, type Segredo, type Usados } from './regras';
 
 const CONFIG_PADRAO: Config = {
   modo: 'categoria',
   dificuldade: 'normal',
-  categorias: CATEGORIAS,
+  categorias: CATEGORIAS_LIVRES,
   impostores: 1,
   mostrarCategoria: true,
   mostrarDica: false,

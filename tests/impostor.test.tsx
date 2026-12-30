@@ -1,8 +1,9 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
-import { CATEGORIAS, CONTEUDO } from '../src/jogos/impostor/conteudo';
+import { CATEGORIAS_LIVRES, CONTEUDO } from '../src/jogos/impostor/conteudo';
 import { Impostor } from '../src/jogos/impostor/impostor';
 import {
+  CATEGORIA_ADULTA,
   type Config,
   type Conteudo,
   criarPartida,
@@ -17,7 +18,7 @@ const JOGADORES = ['Ana', 'Bia', 'Caio', 'Davi', 'Eva'];
 const CONFIG: Config = {
   modo: 'categoria',
   dificuldade: 'normal',
-  categorias: CATEGORIAS,
+  categorias: CATEGORIAS_LIVRES,
   impostores: 1,
   mostrarCategoria: false,
   mostrarDica: false,
@@ -67,10 +68,13 @@ describe('Impostor: regras', () => {
   });
 
   it('CA09: sem confirmar o aviso, o Pesadão não é sorteado', () => {
-    expect(() => criar({ dificuldade: 'pesadao' })).toThrow();
-    expect(() => criar({ dificuldade: 'pesadao', maioresDe18: true })).not.toThrow();
-    for (const { palavra } of CONTEUDO.palavras.filter((item) => item.dificuldade === 'pesadao')) {
-      expect(CONTEUDO.palavras.some((i) => i.palavra === palavra && i.dificuldade !== 'pesadao')).toBe(false);
+    const categorias = [CATEGORIA_ADULTA];
+    expect(() => criar({ categorias })).toThrow();
+    expect(() => criar({ categorias, maioresDe18: true })).not.toThrow();
+    const livres = CONTEUDO.palavras.filter(({ categoria }) => categoria !== CATEGORIA_ADULTA);
+    for (let i = 0; i < 200; i++) {
+      const { palavra } = criar().partida;
+      expect(livres.some((item) => item.palavra === palavra)).toBe(true);
     }
   });
 
@@ -144,6 +148,16 @@ describe('Impostor: telas', () => {
     expect(comecar.disabled).toBe(true);
     clicar('Sim, todos têm');
     expect(comecar.disabled).toBe(false);
+  });
+
+  it('"Marcar todas" não liga o Pesadão', () => {
+    abrir();
+    const marcada = (name: string) => screen.getByRole('button', { name }).getAttribute('aria-pressed');
+    clicar('Desmarcar todas');
+    expect(marcada('Animais')).toBe('false');
+    clicar('Marcar todas');
+    expect(marcada('Animais')).toBe('true');
+    expect(marcada('Pesadão (+18)')).toBe('false');
   });
 
   it('mantém as opções e as palavras usadas ao sair e voltar', () => {

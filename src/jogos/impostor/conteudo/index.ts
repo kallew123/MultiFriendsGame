@@ -1,45 +1,53 @@
-import type { Conteudo, Dificuldade } from '../regras';
+import { CATEGORIA_ADULTA, type Conteudo, type Dificuldade, type Palavra, type Par } from '../regras';
 import { PALAVRAS_DIFICEIS } from './palavras-dificeis';
 import { PALAVRAS_NORMAIS } from './palavras-normais';
 import { PARES_DIFICEIS, PARES_NORMAIS } from './pares';
-import { PALAVRAS_PESADAO, PARES_PESADAO } from './pesadao';
+import {
+  PARES_PESADAO_DIFICEIS,
+  PARES_PESADAO_NORMAIS,
+  PESADAO_DIFICEIS,
+  PESADAO_NORMAIS,
+} from './pesadao';
 
-export { CATEGORIAS } from './categorias';
+export { CATEGORIAS, CATEGORIAS_LIVRES } from './categorias';
 
+type LinhaPalavra = readonly [palavra: string, dica: string, emoji: string, explicacao?: string];
 type Grupo<T> = Partial<Record<string, readonly T[]>>;
 
-/** Transforma cada linha do grupo em um item com categoria e dificuldade. */
-const montar = <T, R>(
-  grupo: Grupo<T>,
+/** Lista as linhas de um grupo junto com o nome da seção de cada uma. */
+const comSecao = <T,>(grupo: Grupo<T>) =>
+  Object.entries(grupo).flatMap(([secao, linhas = []]) => linhas.map((linha) => ({ secao, linha })));
+
+/** A explicação só é usada no Difícil. */
+const criarPalavra = (
+  categoria: string,
   dificuldade: Dificuldade,
-  converter: (linha: T) => R,
-): (R & { categoria: string; dificuldade: Dificuldade })[] =>
-  Object.entries(grupo).flatMap(([categoria, linhas = []]) =>
-    linhas.map((linha) => ({ categoria, dificuldade, ...converter(linha) })),
+  [palavra, dica, emoji, explicacao = '']: LinhaPalavra,
+): Palavra => ({ categoria, dificuldade, palavra, dica, emoji, explicacao });
+
+const palavras = (grupo: Grupo<LinhaPalavra>, dificuldade: Dificuldade) =>
+  comSecao(grupo).map(({ secao, linha }) => criarPalavra(secao, dificuldade, linha));
+
+/** No Pesadão, a seção é o tipo da palavra, que entra na dica. */
+const palavrasPesadao = (grupo: Grupo<LinhaPalavra>, dificuldade: Dificuldade) =>
+  comSecao(grupo).map(({ secao, linha: [palavra, dica, ...resto] }) =>
+    criarPalavra(CATEGORIA_ADULTA, dificuldade, [palavra, `${secao} (${dica.toLowerCase()})`, ...resto]),
   );
 
-type LinhaSimples = readonly [palavra: string, dica: string, emoji: string];
-type LinhaExplicada = readonly [...LinhaSimples, explicacao: string];
-type LinhaPar = readonly [string, string];
-
-/** A explicação só aparece no Difícil; nas outras dificuldades ela não existe. */
-const palavra = ([nome, dica, emoji, explicacao = '']: LinhaSimples | LinhaExplicada) => ({
-  palavra: nome,
-  dica,
-  emoji,
-  explicacao,
-});
-const par = (palavras: LinhaPar) => ({ palavras });
+const pares = (grupo: Grupo<Par['palavras']>, dificuldade: Dificuldade) =>
+  comSecao(grupo).map(({ secao, linha }): Par => ({ categoria: secao, dificuldade, palavras: linha }));
 
 export const CONTEUDO: Conteudo = {
   palavras: [
-    ...montar(PALAVRAS_NORMAIS, 'normal', palavra),
-    ...montar(PALAVRAS_DIFICEIS, 'dificil', palavra),
-    ...montar(PALAVRAS_PESADAO, 'pesadao', palavra),
+    ...palavras(PALAVRAS_NORMAIS, 'normal'),
+    ...palavras(PALAVRAS_DIFICEIS, 'dificil'),
+    ...palavrasPesadao(PESADAO_NORMAIS, 'normal'),
+    ...palavrasPesadao(PESADAO_DIFICEIS, 'dificil'),
   ],
   pares: [
-    ...montar(PARES_NORMAIS, 'normal', par),
-    ...montar(PARES_DIFICEIS, 'dificil', par),
-    ...montar(PARES_PESADAO, 'pesadao', par),
+    ...pares(PARES_NORMAIS, 'normal'),
+    ...pares(PARES_DIFICEIS, 'dificil'),
+    ...pares({ [CATEGORIA_ADULTA]: PARES_PESADAO_NORMAIS }, 'normal'),
+    ...pares({ [CATEGORIA_ADULTA]: PARES_PESADAO_DIFICEIS }, 'dificil'),
   ],
 };

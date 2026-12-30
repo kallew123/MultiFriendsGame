@@ -2,7 +2,7 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 2.0 |
+| Versão do SPEC | 2.1 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
 | Etapa atual | Etapa 3 – Implementação: passos 1 a 6 de 8 concluídos; passo 7 escrito (87 histórias, palavras e pares do Impostor), faltando o usuário revisar as palavras. Próximo: repaginar o visual (parte do passo 8), aguardando as ideias que o usuário fará no Canva |
@@ -56,8 +56,8 @@ Abre por um link, sem instalar nem criar conta.
 - **Regra:** o grupo dá dicas em voz alta e aponta o impostor. O celular só revela a resposta no final.
 - **Limites:** mínimo de 3 jogadores. Impostores configuráveis (padrão 1), sempre menos da metade do grupo.
 - **Conteúdo:** com o app aberto, palavra não se repete até a seleção acabar; depois reinicia.
-- **Categorias:** Animais, Comidas, Famosos, Personagens, Filmes e séries, Games, Esportes, Profissões, Lugares, Objetos, Ações e Brasil. Dá para escolher várias.
-- **Dificuldades:** Normal (palavras comuns), Difícil, Pesadão (R5).
+- **Categorias:** Animais, Comidas, Famosos, Personagens, Filmes e séries, Games, Esportes, Profissões, Lugares, Objetos, Ações, Brasil, Super-heróis, Países, Corpo humano, Medos, Datas e festas e Pesadão (R5). Dá para escolher várias; "Marcar todas" não inclui o Pesadão.
+- **Dificuldades:** Normal (palavras comuns) e Difícil.
 
 ### R4 – Impostor: modos
 - **Categoria:** o impostor sabe que é o impostor. Opções independentes: "mostrar categoria" e "mostrar dica" (dica curta + emoji parecido).
@@ -65,7 +65,8 @@ Abre por um link, sem instalar nem criar conta.
 - **Palavra parecida:** o impostor recebe a outra palavra do par e **não** é avisado. Sem dicas.
 
 ### R5 – Pesadão (+18)
-- **Regra:** humor adulto, só em texto. Desligado até alguém confirmar o aviso de +18.
+- **Regra:** é uma categoria com qualquer coisa sexual (objeto, ação, lugar, corpo, pessoa, situação, fetiche), só em texto. Desligada até alguém confirmar o aviso de +18.
+- **Dica do impostor:** diz o que a palavra é, por exemplo "Objeto (pilha)".
 - **Exceções:** sem pessoas reais, menores de idade ou ofensas a grupos.
 
 ### R6 – Assassino: regras comuns
@@ -118,7 +119,7 @@ Abre por um link, sem instalar nem criar conta.
 
 ### R10 – Conteúdo
 - **Regra:** textos próprios; não copiar cartas nem marcas de jogos existentes. O usuário revisa.
-- **Quantidade mínima (v1):** 12 categorias com 20 palavras Normal e 20 Difícil cada; 40 Pesadão; 60 pares; 40 histórias (10 por dificuldade).
+- **Quantidade mínima (v1):** 18 categorias com 60 palavras cada (ao menos 20 por dificuldade) e 4 pares por dificuldade; 40 histórias (10 por dificuldade).
 
 ## 6. Restrições técnicas
 - **Onde roda:** navegador de celular (Android e iPhone).
@@ -173,7 +174,8 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Nível acima do difícil? | Impossível: 20 histórias com texto maior |
 | 30/12 | Registrar prisões na Piscadinha? | Não; resolvidas na hora pelo grupo |
 | 30/12 | Visual? | Menu diferente do comum; ao escolher um jogo, o visual muda por completo. O usuário desenha as ideias no Canva |
-| 30/12 | Categorias do Impostor? | 12, com muitas palavras (sugeridas pelo Claude; o usuário revisa) |
+| 30/12 | Pesadão é dificuldade ou categoria? | Categoria, só de conteúdo sexual |
+| 30/12 | Categorias do Impostor? | 18, com muitas palavras (sugeridas pelo Claude; o usuário revisa) |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
 
 ## 9. Questões em aberto

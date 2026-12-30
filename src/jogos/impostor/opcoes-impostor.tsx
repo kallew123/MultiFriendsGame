@@ -1,6 +1,14 @@
 import { Contador, Fichas, Interruptor } from '../../componentes/opcoes';
-import { CATEGORIAS, CONTEUDO } from './conteudo';
-import { type Config, type Dificuldade, maximoImpostores, type Modo, validar } from './regras';
+import { CATEGORIAS, CATEGORIAS_LIVRES, CONTEUDO } from './conteudo';
+import {
+  CATEGORIA_ADULTA,
+  type Config,
+  type Dificuldade,
+  faltaConfirmarIdade,
+  maximoImpostores,
+  type Modo,
+  validar,
+} from './regras';
 
 const MODOS: readonly { valor: Modo; nome: string }[] = [
   { valor: 'categoria', nome: 'Categoria' },
@@ -10,10 +18,9 @@ const MODOS: readonly { valor: Modo; nome: string }[] = [
 const DIFICULDADES: readonly { valor: Dificuldade; nome: string }[] = [
   { valor: 'normal', nome: 'Normal' },
   { valor: 'dificil', nome: 'Difícil' },
-  { valor: 'pesadao', nome: 'Pesadão (+18)' },
 ];
 
-const OPCOES_CATEGORIA = CATEGORIAS.map((nome) => ({ valor: nome as string, nome }));
+const OPCOES_CATEGORIA = CATEGORIAS.map((nome) => ({ valor: nome, nome }));
 
 interface Props {
   config: Config;
@@ -25,7 +32,7 @@ interface Props {
 export function OpcoesImpostor({ config, totalJogadores, aoMudar, aoComecar }: Props) {
   const mudar = (parte: Partial<Config>) => aoMudar({ ...config, ...parte });
   const erro = validar(config, totalJogadores, CONTEUDO);
-  const pedirConfirmacao = config.dificuldade === 'pesadao' && !config.maioresDe18;
+  const todasMarcadas = CATEGORIAS_LIVRES.every((categoria) => config.categorias.includes(categoria));
 
   function alternarCategoria(categoria: string) {
     const { categorias } = config;
@@ -34,6 +41,12 @@ export function OpcoesImpostor({ config, totalJogadores, aoMudar, aoComecar }: P
         ? categorias.filter((outra) => outra !== categoria)
         : [...categorias, categoria],
     });
+  }
+
+  /** Não marca a categoria adulta: ela só entra se alguém tocar nela. */
+  function alternarTodas() {
+    const adulta = config.categorias.filter((categoria) => categoria === CATEGORIA_ADULTA);
+    mudar({ categorias: todasMarcadas ? [] : [...CATEGORIAS_LIVRES, ...adulta] });
   }
 
   return (
@@ -45,7 +58,16 @@ export function OpcoesImpostor({ config, totalJogadores, aoMudar, aoComecar }: P
         selecionadas={[config.dificuldade]}
         aoTocar={(dificuldade) => mudar({ dificuldade })}
       />
-      {pedirConfirmacao && (
+      <Fichas
+        titulo="Categorias"
+        opcoes={OPCOES_CATEGORIA}
+        selecionadas={config.categorias}
+        aoTocar={alternarCategoria}
+      />
+      <button type="button" class="alternar-todas" onClick={alternarTodas}>
+        {todasMarcadas ? 'Desmarcar todas' : 'Marcar todas'}
+      </button>
+      {faltaConfirmarIdade(config) && (
         <div class="aviso">
           <p>O Pesadão tem humor adulto. Todos no grupo têm 18 anos ou mais?</p>
           <button type="button" class="principal" onClick={() => mudar({ maioresDe18: true })}>
@@ -53,12 +75,6 @@ export function OpcoesImpostor({ config, totalJogadores, aoMudar, aoComecar }: P
           </button>
         </div>
       )}
-      <Fichas
-        titulo="Categorias"
-        opcoes={OPCOES_CATEGORIA}
-        selecionadas={config.categorias}
-        aoTocar={alternarCategoria}
-      />
       <Contador
         nome="Impostores"
         valor={config.impostores}

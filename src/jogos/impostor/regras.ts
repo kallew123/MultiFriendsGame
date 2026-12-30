@@ -2,7 +2,10 @@ import { menosDaMetade } from '../../nucleo/limites';
 import { type Aleatorio, embaralhar, sortearSemRepetir } from '../../nucleo/sorteio';
 
 export type Modo = 'categoria' | 'parecida';
-export type Dificuldade = 'normal' | 'dificil' | 'pesadao';
+export type Dificuldade = 'normal' | 'dificil';
+
+/** Só entra no sorteio depois da confirmação de idade (R5). */
+export const CATEGORIA_ADULTA = 'Pesadão (+18)';
 
 interface Item {
   categoria: string;
@@ -54,8 +57,13 @@ export const MINIMO_JOGADORES = 3;
 /** Impostores são sempre menos da metade do grupo. */
 export const maximoImpostores = menosDaMetade;
 
+/** A categoria adulta foi escolhida, mas ninguém confirmou a idade. */
+export function faltaConfirmarIdade({ categorias, maioresDe18 }: Config): boolean {
+  return categorias.includes(CATEGORIA_ADULTA) && !maioresDe18;
+}
+
 function selecionar<T extends Item>(itens: readonly T[], config: Config): T[] {
-  if (config.dificuldade === 'pesadao' && !config.maioresDe18) return [];
+  if (faltaConfirmarIdade(config)) return [];
   return itens.filter(
     ({ categoria, dificuldade }) =>
       dificuldade === config.dificuldade && config.categorias.includes(categoria),
@@ -69,9 +77,7 @@ export function validar(config: Config, totalJogadores: number, conteudo: Conteu
   if (config.impostores > maximoImpostores(totalJogadores)) {
     return 'Os impostores precisam ser menos da metade do grupo.';
   }
-  if (config.dificuldade === 'pesadao' && !config.maioresDe18) {
-    return 'Confirme que todos têm 18 anos ou mais.';
-  }
+  if (faltaConfirmarIdade(config)) return 'Confirme que todos têm 18 anos ou mais.';
   if (config.categorias.length === 0) return 'Escolha pelo menos uma categoria.';
 
   const itens: readonly Item[] = config.modo === 'categoria' ? conteudo.palavras : conteudo.pares;
