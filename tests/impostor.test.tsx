@@ -61,10 +61,14 @@ describe('Impostor: regras', () => {
 
   it('CA08: na Palavra parecida, o impostor vê a outra do par, sem aviso', () => {
     const { partida, doImpostor, dosDemais } = separar({ modo: 'parecida' });
-    const par = CONTEUDO.pares.find(({ palavras }) => palavras.includes(partida.palavra))!;
-    const outra = par.palavras.find((palavra) => palavra !== partida.palavra);
-    expect(dosDemais).toEqual(Array(4).fill({ impostor: false, palavra: partida.palavra }));
-    expect(doImpostor).toEqual([{ impostor: false, palavra: outra }]);
+    // Uma palavra pode estar em mais de um par: procura o par que tem as duas.
+    const { palavra, palavraDoImpostor } = partida;
+    const ehOPar = (palavras: readonly string[]) =>
+      palavras.includes(palavra) && palavras.includes(palavraDoImpostor!);
+    expect(palavraDoImpostor).not.toBe(palavra);
+    expect(CONTEUDO.pares.some(({ palavras }) => ehOPar(palavras))).toBe(true);
+    expect(dosDemais).toEqual(Array(4).fill({ impostor: false, palavra }));
+    expect(doImpostor).toEqual([{ impostor: false, palavra: palavraDoImpostor }]);
   });
 
   it('CA09: sem confirmar o aviso, o Pesadão não é sorteado', () => {
