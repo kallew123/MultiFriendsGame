@@ -7,7 +7,7 @@ interface Efeitos {
   vibrato: { velocidade: number; desvio: number };
 }
 
-/** Uma música do app, toda gerada por código. */
+/** Uma música do app, gerada por código ou a partir de uma gravação. */
 export interface Faixa {
   /** Segundos de uma volta. */
   duracao: number;
@@ -15,8 +15,10 @@ export interface Faixa {
   efeitos: Efeitos;
   /** Liga os sons contínuos, como vento e zumbido. */
   iniciar?: (estudio: Estudio) => void;
-  /** Agenda as notas de uma volta. */
-  agendar: (estudio: Estudio, inicio: number) => void;
+  /** Endereço do arquivo de som, se a faixa usar um. */
+  gravacao?: string;
+  /** Agenda uma volta. A gravação falta se a faixa não tem ou se não carregou. */
+  agendar: (estudio: Estudio, inicio: number, gravacao?: AudioBuffer) => void;
 }
 
 export interface Nota {
@@ -30,8 +32,6 @@ export interface Nota {
   sustentada?: boolean;
   /** Frequência de onde a nota escorrega até a sua. */
   deslizaDe?: number;
-  /** Segundos que o escorregão leva. */
-  deslize?: number;
 }
 
 /** Instrumentos e efeitos de uma faixa, ligados a uma saída de som. */
@@ -59,11 +59,11 @@ export class Estudio {
     this.continuo('sine', efeitos.vibrato.velocidade).connect(this.oscilacao);
   }
 
-  nota({ onda, frequencia, inicio, duracao, volume, ataque = 0.01, sustentada, deslizaDe, deslize = 0.09 }: Nota) {
+  nota({ onda, frequencia, inicio, duracao, volume, ataque = 0.01, sustentada, deslizaDe }: Nota) {
     const oscilador = this.contexto.createOscillator();
     oscilador.type = onda;
     oscilador.frequency.setValueAtTime(deslizaDe ?? frequencia, inicio);
-    if (deslizaDe) oscilador.frequency.exponentialRampToValueAtTime(frequencia, inicio + deslize);
+    if (deslizaDe) oscilador.frequency.exponentialRampToValueAtTime(frequencia, inicio + 0.09);
     this.oscilacao.connect(oscilador.detune);
 
     const envelope = this.criarVolume(0);
@@ -87,6 +87,20 @@ export class Estudio {
     envelope.gain.setTargetAtTime(0, inicio, duracao / 4);
     fonte.connect(this.criarFiltro(filtro, frequencia)).connect(envelope).connect(this.saida);
     this.ligar(fonte, inicio, inicio + duracao);
+  }
+
+  /** Toca a gravação inteira, entrando e saindo aos poucos durante a emenda. */
+  tocarGravacao(gravacao: AudioBuffer, inicio: number, emenda: number) {
+    const fonte = this.contexto.createBufferSource();
+    fonte.buffer = gravacao;
+    const fim = inicio + gravacao.duration;
+    const envelope = this.criarVolume(0);
+    envelope.gain.setValueAtTime(0, inicio);
+    envelope.gain.linearRampToValueAtTime(1, inicio + emenda);
+    envelope.gain.setValueAtTime(1, fim - emenda);
+    envelope.gain.linearRampToValueAtTime(0, fim);
+    fonte.connect(envelope).connect(this.saida);
+    this.ligar(fonte, inicio, fim);
   }
 
   /** Som que toca até a faixa acabar. */
