@@ -2,7 +2,7 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.5 |
+| Versão do SPEC | 1.6 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
 | Etapa atual | Etapa 3 – Implementação, passos 1, 2, 3 e 6 de 8 concluídos. Próximo: passo 4 (Piscadinha) |
@@ -107,13 +107,13 @@ Abre por um link, sem instalar nem criar conta.
 - **Solução:** escondida; o botão "Ver solução" mostra e esconde.
 - **Limites:** nenhum; não usa o cadastro de jogadores.
 - **Estilo:** cena curta que parece absurda, mas faz todo sentido quando se descobre um detalhe escondido.
-- **Dificuldade:** fácil, médio ou difícil, conforme o quanto a solução é fora da caixa. Aparece em cada história e serve de filtro.
+- **Dificuldade:** fácil, médio, difícil ou impossível, conforme o quanto a solução é fora da caixa. As impossíveis têm texto mais longo. Aparece em cada história e serve de filtro.
 - **Tom:** leves, sombrias, engraçadas, trocadilhos, óbvias e inesperadas, misturadas, sem aviso e sem filtro.
 - **Casos reais:** fatos conferidos em fontes; a solução começa com "Caso real".
 
 ### R10 – Conteúdo
 - **Regra:** textos próprios; não copiar cartas nem marcas de jogos existentes. O usuário revisa.
-- **Quantidade mínima (v1):** 6 categorias com 20 palavras Normal e 20 Difícil cada; 40 Pesadão; 60 pares; 30 histórias (10 por dificuldade).
+- **Quantidade mínima (v1):** 6 categorias com 20 palavras Normal e 20 Difícil cada; 40 Pesadão; 60 pares; 40 histórias (10 por dificuldade).
 
 ## 6. Restrições técnicas
 - **Onde roda:** navegador de celular (Android e iPhone).
@@ -166,6 +166,7 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Regras das histórias? | O app mostra só enigma e solução; o grupo escolhe as regras |
 | 30/12 | Classificação das histórias? | Por dificuldade (fora da caixa), não por tom |
 | 30/12 | Variedade das histórias? | Incluir casos reais, piadas e trocadilhos, sem humor negro nem piadas sobre grupos; manter as já escritas |
+| 30/12 | Nível acima do difícil? | Impossível: 20 histórias com texto maior |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
 
 ## 9. Questões em aberto

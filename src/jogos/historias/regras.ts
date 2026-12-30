@@ -1,4 +1,4 @@
-export type Dificuldade = 'facil' | 'medio' | 'dificil';
+export type Dificuldade = 'facil' | 'medio' | 'dificil' | 'impossivel';
 
 export interface Historia {
   titulo: string;
@@ -12,6 +12,7 @@ export const NOME_DIFICULDADE: Record<Dificuldade, string> = {
   facil: 'Fácil',
   medio: 'Médio',
   dificil: 'Difícil',
+  impossivel: 'Impossível',
 };
 
 export function filtrarPorDificuldade(

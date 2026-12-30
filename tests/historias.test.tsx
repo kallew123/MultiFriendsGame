@@ -15,7 +15,7 @@ describe('Histórias de mistério', () => {
   });
 
   it('R10: tem ao menos 10 histórias por dificuldade, sem título repetido', () => {
-    for (const dificuldade of ['facil', 'medio', 'dificil'] as const) {
+    for (const dificuldade of ['facil', 'medio', 'dificil', 'impossivel'] as const) {
       expect(filtrarPorDificuldade(HISTORIAS, dificuldade).length).toBeGreaterThanOrEqual(10);
     }
     expect(new Set(HISTORIAS.map(({ titulo }) => titulo)).size).toBe(HISTORIAS.length);

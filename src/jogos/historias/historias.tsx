@@ -8,6 +8,7 @@ const FILTROS: readonly { valor: Dificuldade | 'todas'; nome: string }[] = [
   { valor: 'facil', nome: NOME_DIFICULDADE.facil },
   { valor: 'medio', nome: NOME_DIFICULDADE.medio },
   { valor: 'dificil', nome: NOME_DIFICULDADE.dificil },
+  { valor: 'impossivel', nome: NOME_DIFICULDADE.impossivel },
 ];
 
 export function Historias() {

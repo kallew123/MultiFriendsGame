@@ -347,4 +347,106 @@ export const HISTORIAS: readonly Historia[] = [
       'Era a torcida do outro time.',
     ],
   ]),
+  ...historias('impossivel', [
+    [
+      'O quarto 12',
+      'Todo dia 3 de maio, um homem se hospeda na mesma pousada, sempre no quarto 12. Pede jantar para dois, conversa a noite inteira e, de manhã, deixa a cama arrumada e uma carta debaixo do travesseiro. No décimo ano, havia uma carta esperando por ele. Ele leu, chorou, sorriu e nunca mais voltou.',
+      'Ele é viúvo, e ali foi a lua de mel. Conversava com a esposa e deixava cartas para ela. Antes de morrer, ela tinha entregado uma carta à dona da pousada, para o décimo ano: “Se você ainda vem aqui, já chega. Vá viver”.',
+    ],
+    [
+      'Uma volta de táxi',
+      'Toda sexta à noite, uma senhora pega o mesmo táxi, dá uma volta de uma hora e desce exatamente onde entrou. Não conversa, não olha pela janela e paga o dobro. Um dia, o taxista trocou o rádio velho do carro por um novo. Ela entrou, ficou um minuto, desceu e nunca mais apareceu.',
+      'O carro tinha sido do filho dela, que morreu. No rádio velho ficou presa uma fita com ele cantando, e o taxista a deixava tocar sem saber quem era. Com o rádio novo, a voz sumiu.',
+    ],
+    [
+      'As duas pontes',
+      'Uma vila tem duas pontes, lado a lado. A nova é larga e gratuita. A velha é estreita, e um senhor cobra uma moeda para passar. Todos os moradores usam a velha. Um engenheiro de fora riu deles e passou pela nova. À noite, conversou com a dona do hotel. No dia seguinte, também pagou a moeda.',
+      'O cobrador trabalhou ali a vida toda e perdeu a memória. Acha que a ponte nova ainda não foi inaugurada. A vila paga para ele continuar tendo um motivo para levantar da cama.',
+    ],
+    [
+      'Quatro e dezessete',
+      'Um homem levou ao relojoeiro um relógio de bolso parado às 4h17. “Só limpe. Já tentaram consertar, e ninguém consegue.” O relojoeiro era orgulhoso e devolveu o relógio funcionando. O dono ouviu o tique-taque, agradeceu, pagou, saiu e voltou com a polícia.',
+      'O relógio era do pai dele, assassinado às 4h17. Na luta, uma peça única se soltou e nunca foi achada. Só quem estava lá naquela noite podia ter a peça.',
+    ],
+    [
+      'Livros sem ler',
+      'Toda semana, um rapaz ia à biblioteca com o tio, pegava um livro e o devolvia no dia seguinte, claramente sem ler. A bibliotecária folheou os livros devolvidos e achou, em cada um, um pontinho a lápis. Passou a tarde com todos eles na mesa. À noite, a polícia arrombou a casa do rapaz, e ele agradeceu.',
+      'Cada ponto marcava uma letra. Na ordem de devolução, formavam um pedido de socorro. O homem não era tio dele: mantinha o rapaz preso e o vigiava até na biblioteca.',
+    ],
+    [
+      'Último lugar',
+      'Na maratona da cidade, um corredor cruzou a linha quarenta minutos depois de todos os outros. Sentou no chão, tirou os tênis e pediu água. O juiz pôs a medalha de ouro no pescoço dele. Nenhum dos que chegaram antes reclamou, e alguns pediram desculpas.',
+      'O líder errou uma curva, e todos foram atrás dele por um caminho mais curto. O último estava tão longe que não viu ninguém e seguiu as placas. Foi o único a correr a maratona inteira.',
+    ],
+    [
+      'Guarda-chuva no sol',
+      'Fazia dois anos que não chovia, e mesmo assim um homem andava todo dia pela cidade com um guarda-chuva branco aberto. Todos riam. No dia em que a chuva finalmente veio, ele deixou o guarda-chuva em casa e ficou olhando pela janela. Ninguém mais riu, e naquela semana o prefeito foi preso.',
+      'Ele recolhia no tecido branco o pó venenoso que caía da fábrica do prefeito e o mandava para análise. Quando choveu, a água caiu preta, e a cidade inteira viu que ele estava certo.',
+    ],
+    [
+      'O piano da praça',
+      'Um piano apareceu de presente em uma praça cheia. Dezenas de pessoas tocaram, e todas elogiaram o som. Uma menina surda chegou perto, esperou a música acabar, encostou a mão na madeira e puxou o pai pela manga. Dez minutos depois, não havia mais ninguém na praça.',
+      'Ela sentia a música pela vibração. Quando a música parou, a madeira continuou vibrando, em um ritmo certinho. Havia uma bomba-relógio lá dentro.',
+    ],
+    [
+      'Casa sem espelhos',
+      'Um homem mandou construir uma casa sem espelhos, sem calendários e sem televisão. Só recebe visitas que aceitam seguir uma lista de assuntos proibidos. A esposa mora lá, é livre para sair e vive feliz. Um dia, uma visita elogiou os cabelos brancos dela. O marido teve que explicar tudo outra vez.',
+      'Um acidente tirou dela a memória dos últimos quarenta anos, e ela não guarda lembranças novas. Todo dia acorda achando que tem vinte e cinco. Descobrir a verdade é sempre como ouvi-la pela primeira vez.',
+    ],
+    [
+      'As cartas do morro',
+      'Durante vinte anos, um carteiro subiu o morro para entregar uma carta por semana a uma mulher que morava sozinha. No dia em que ele se aposentou, ela desceu até a casa dele com uma caixa: eram todas as cartas, ainda fechadas. “Nenhuma tinha selo”, disse ela. Os dois se casaram no mesmo ano.',
+      'Era ele quem escrevia as cartas, só para ter motivo de vê-la. Sem selo, só podiam ser dele. Ela percebeu na primeira semana e guardou todas, esperando que ele tivesse coragem de lê-las em voz alta.',
+    ],
+    [
+      'Treze badaladas',
+      'Ao meio-dia, o sino da igreja sempre toca doze vezes. Em uma terça-feira de sol, tocou treze. Os turistas riram do sineiro distraído e continuaram almoçando. Os moradores largaram os pratos, pegaram as crianças no colo e correram para o morro. O sineiro não tinha errado a conta.',
+      'A vila fica abaixo de uma represa. Do alto da torre, o sineiro viu a barragem rachar. Treze badaladas era o sinal combinado havia gerações, e só os moradores conheciam.',
+    ],
+    [
+      'O retrato',
+      'Um pintor aceitou fazer o retrato de um ricaço que ele detestava. Trabalhou por meses no escritório do homem e caprichou como nunca. O ricaço adorou e pendurou o quadro na sala. Trinta anos depois, os netos mandaram limpar a pintura, e a família perdeu tudo o que tinha.',
+      'No escritório, o pintor viu o testamento verdadeiro, que o ricaço escondia para ficar com a herança do irmão. Ele o copiou na tela, com todos os detalhes, e pintou o retrato por cima. A limpeza revelou a cópia, e a investigação achou o original.',
+    ],
+    [
+      'Xadrez por carta',
+      'Dois homens jogaram xadrez por carta durante quinze anos, sem nunca se encontrar. Um dia, um deles recebeu uma jogada péssima, que entregava uma partida quase ganha. Podia vencer no lance seguinte. Em vez disso, largou o trabalho, atravessou o país e bateu à porta do adversário. Os médicos disseram que ele chegou a tempo.',
+      'O amigo nunca cometeria aquele erro. Morava sozinho, e um vazamento lento no aquecedor o envenenava havia semanas, deixando a cabeça confusa. A jogada foi o único sinal.',
+    ],
+    [
+      'Um peixe só',
+      'Um pescador voltou com a rede cheia, como em qualquer dia. Limpou o primeiro peixe, parou, devolveu todos os outros ao mar e pôs o barco à venda. Uma semana depois, o cunhado dele foi preso por um crime que ninguém sabia que tinha acontecido.',
+      'Dentro do peixe estava a aliança da irmã do pescador, com o nome gravado. O cunhado jurava que ela tinha fugido para outro país. O pescador vendeu o barco para pagar o advogado.',
+    ],
+    [
+      'Quarenta e sete reais',
+      'Durante dez anos, uma professora recebeu todo mês um envelope sem remetente com 47 reais. Nunca descobriu quem mandava. O último envelope era diferente: tinha o timbre de um hospital e, dentro, só um botão azul. Ela olhou o botão, pegou a bolsa e foi correndo para lá.',
+      'Anos antes, ela tinha comprado um casaco azul de 47 reais para um aluno que passava frio. O botão era do casaco. O menino tinha acabado de se formar médico, e era o primeiro dia de trabalho dele naquele hospital.',
+    ],
+    [
+      'Mesa reservada',
+      'Em um restaurante sempre lotado, a mesa da janela fica posta e vazia. O dono já recusou muito dinheiro por ela. Em uma noite de chuva, um rapaz encharcado entrou e sentou ali, sem pedir licença. O dono largou a bandeja, não cobrou a conta de ninguém e fechou a casa mais cedo.',
+      'O filho do dono tinha brigado com ele e sumido doze anos antes. Aquele era o lugar onde o menino fazia a lição de casa. O rapaz encharcado era o filho, voltando.',
+    ],
+    [
+      'O melhor papel',
+      'Ela decorou tudo sobre a personagem: o nome, a infância, o jeito de rir, o medo de cachorro. Interpretou por três anos, todos os dias, sem palco, sem diretor e sem poder errar uma única fala. Na última apresentação, seis homens saíram algemados, e ela pôde voltar a gostar de cachorro.',
+      'Ela é policial e estava infiltrada em uma quadrilha. A personagem era a identidade falsa. O medo de cachorro era a desculpa para nunca entrar no canil, onde os cães farejadores roubados a reconheceriam.',
+    ],
+    [
+      'A cidade que não existe',
+      'Um desenhista de mapas era famoso por nunca errar. Mesmo assim, pôs em um dos mapas uma cidadezinha que não existe, com nome, rio e estrada. Não contou a ninguém. Anos depois, viu essa cidade no mapa de outra empresa, abriu um champanhe e ligou para o advogado.',
+      'A cidade era uma armadilha. Se aparecesse em outro mapa, provaria que tinham copiado o trabalho dele. Ele ganhou o processo.',
+    ],
+    [
+      'O bilhete premiado',
+      'Um homem achou um bilhete de loteria dentro de um livro. Conferiu os seis números três vezes: tinha acertado todos. Chorou muito, pôs o bilhete em uma moldura e nunca foi buscar o prêmio. Não era medo, nem dinheiro sobrando. Quem visitava a casa lia os números e se emocionava também.',
+      'O bilhete era do pai dele, já morto, e tinha trinta anos: o prazo do prêmio acabou faz tempo. Os números eram os aniversários dos seis filhos. O pai morreu pobre, sem nunca saber que tinha ganhado.',
+    ],
+    [
+      'A mesma montanha',
+      'Durante seis anos, uma mulher tirou a mesma foto, da mesma janela, da mesma montanha, sempre às sete da manhã. Os amigos diziam que eram todas iguais. Uma noite, ela pôs a primeira e a última lado a lado, ficou branca e pegou o telefone. Antes do amanhecer, quatro mil pessoas tinham saído de casa.',
+      'Comparando as fotos, ela viu que uma fileira de árvores tinha descido vários metros. A encosta estava deslizando devagar, bem acima da cidade. A montanha caiu dois dias depois, sobre ruas vazias.',
+    ],
+  ]),
 ];
