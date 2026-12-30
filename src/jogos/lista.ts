@@ -1,5 +1,6 @@
 import type { ComponentType } from 'preact';
 import { EmConstrucao } from './em-construcao';
+import { Historias } from './historias/historias';
 
 export interface PropsJogo {
   jogadores: readonly string[];
@@ -33,7 +34,7 @@ export const JOGOS: readonly Jogo[] = [
     id: 'historias',
     nome: 'Histórias de mistério',
     emoji: '📖',
-    descricao: 'Faça perguntas e desvende o enigma.',
-    Tela: EmConstrucao,
+    descricao: 'Enigmas para o grupo desvendar.',
+    Tela: Historias,
   },
 ];

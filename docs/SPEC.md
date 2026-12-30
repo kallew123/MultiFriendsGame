@@ -2,7 +2,7 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.1 |
+| Versão do SPEC | 1.2 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
 | Etapa atual | Etapa 3 – Implementação, passo 2 de 8 concluído. Próximo: passo 3 (Impostor) |
@@ -33,7 +33,7 @@ Abre por um link, sem instalar nem criar conta.
 | Nomes e opções da partida | Digitados no celular | Texto, números, liga/desliga |
 | Palavras (Categoria) | Arquivo do projeto | categoria, dificuldade, palavra, explicação, dica, emoji |
 | Palavras (Parecida) | Arquivo do projeto | categoria, dificuldade, par de palavras |
-| Histórias | Arquivo do projeto | título, tom, enigma, solução |
+| Histórias | Arquivo do projeto | título, dificuldade, enigma, solução |
 
 ## 4. Saídas
 | Saída | Destino |
@@ -104,13 +104,14 @@ Abre por um link, sem instalar nem criar conta.
 
 ### R9 – Histórias de mistério
 - **Regra:** o app só mostra o enigma e a solução. O grupo combina as próprias regras.
-- **Solução:** escondida até alguém tocar em "Ver solução".
+- **Nada escondido:** enigma e solução aparecem juntos.
 - **Limites:** nenhum; não usa o cadastro de jogadores.
-- **Tons:** leve, sombria, engraçada, fora da caixa, óbvia. Dá para filtrar por tom.
+- **Dificuldade:** fácil, médio ou difícil, conforme o quanto a solução é fora da caixa. Aparece em cada história e serve de filtro.
+- **Tom:** leves e pesadas/sombrias misturadas, sem aviso e sem filtro.
 
 ### R10 – Conteúdo
 - **Regra:** textos próprios; não copiar cartas nem marcas de jogos existentes. O usuário revisa.
-- **Quantidade mínima (v1):** 6 categorias com 20 palavras Normal e 20 Difícil cada; 40 Pesadão; 60 pares; 30 histórias.
+- **Quantidade mínima (v1):** 6 categorias com 20 palavras Normal e 20 Difícil cada; 40 Pesadão; 60 pares; 30 histórias (10 por dificuldade).
 
 ## 6. Restrições técnicas
 - **Onde roda:** navegador de celular (Android e iPhone).
@@ -143,7 +144,7 @@ Abre por um link, sem instalar nem criar conta.
 | CA21 | Cidade dorme: sobram 1 assassino e 1 cidadão | Assassino vence |
 | CA22 | Votação secreta com empate | Ninguém sai |
 | CA23 | "Revelar papel" desligado e alguém sai | O texto não mostra o papel |
-| CA24 | Histórias filtradas por "engraçada" | Só aparecem histórias desse tom |
+| CA24 | Histórias filtradas por "Difícil" | Só aparecem histórias difíceis |
 | CA25 | Piscadinha: 0 xerifes e votação desligada | Configuração recusada |
 
 ## 8. Decisões
@@ -160,6 +161,7 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Piscadinha sem xerife e sem votação? | Combinação bloqueada |
 | 30/12 | Salvar dados? | Não; só durante o uso, para não repetir palavras |
 | 30/12 | Regras das histórias? | O app mostra só enigma e solução; o grupo escolhe as regras |
+| 30/12 | Classificação das histórias? | Por dificuldade (fora da caixa), não por tom; solução sempre visível |
 
 ## 9. Questões em aberto
 - Nome definitivo do jogo.

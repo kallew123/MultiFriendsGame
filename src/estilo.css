@@ -156,3 +156,34 @@ input {
   min-height: 6rem;
   touch-action: none;
 }
+
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.fichas legend {
+  margin-bottom: 0.5rem;
+  color: var(--texto-suave);
+}
+
+.fichas button {
+  padding: 0 1rem;
+}
+
+.fichas [aria-pressed='true'] {
+  background: var(--destaque);
+}
+
+.historia {
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.historia small {
+  color: var(--texto-suave);
+}
