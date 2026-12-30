@@ -225,3 +225,10 @@ input {
   color: var(--texto-suave);
   font-size: 1.125rem;
 }
+
+.solucao {
+  margin-bottom: 0;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: var(--cartao);
+}

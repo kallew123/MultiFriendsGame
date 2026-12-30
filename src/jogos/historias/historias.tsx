@@ -36,14 +36,23 @@ export function Historias() {
 }
 
 function HistoriaAberta({ historia, aoFechar }: { historia: Historia; aoFechar: () => void }) {
+  const [mostrarSolucao, setMostrarSolucao] = useState(false);
+
   return (
     <article class="historia">
       <h2>{historia.titulo}</h2>
       <small>{NOME_DIFICULDADE[historia.dificuldade]}</small>
       <p>{historia.enigma}</p>
-      <h3>Solução</h3>
-      <p>{historia.solucao}</p>
-      <button type="button" class="principal largo" onClick={aoFechar}>
+      <button
+        type="button"
+        class="principal largo"
+        aria-expanded={mostrarSolucao}
+        onClick={() => setMostrarSolucao(!mostrarSolucao)}
+      >
+        {mostrarSolucao ? 'Esconder solução' : 'Ver solução'}
+      </button>
+      {mostrarSolucao && <p class="solucao">{historia.solucao}</p>}
+      <button type="button" class="largo" onClick={aoFechar}>
         Outras histórias
       </button>
     </article>

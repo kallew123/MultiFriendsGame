@@ -2,7 +2,7 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.2 |
+| Versão do SPEC | 1.3 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
 | Etapa atual | Etapa 3 – Implementação, passos 1, 2, 3 e 6 de 8 concluídos. Próximo: passo 4 (Piscadinha) |
@@ -104,7 +104,7 @@ Abre por um link, sem instalar nem criar conta.
 
 ### R9 – Histórias de mistério
 - **Regra:** o app só mostra o enigma e a solução. O grupo combina as próprias regras.
-- **Nada escondido:** enigma e solução aparecem juntos.
+- **Solução:** escondida; o botão "Ver solução" mostra e esconde.
 - **Limites:** nenhum; não usa o cadastro de jogadores.
 - **Estilo:** cena curta que parece absurda, mas faz todo sentido quando se descobre um detalhe escondido.
 - **Dificuldade:** fácil, médio ou difícil, conforme o quanto a solução é fora da caixa. Aparece em cada história e serve de filtro.
@@ -147,6 +147,7 @@ Abre por um link, sem instalar nem criar conta.
 | CA23 | "Revelar papel" desligado e alguém sai | O texto não mostra o papel |
 | CA24 | Histórias filtradas por "Difícil" | Só aparecem histórias difíceis |
 | CA25 | Piscadinha: 0 xerifes e votação desligada | Configuração recusada |
+| CA26 | Abrir uma história e tocar em "Ver solução" | A solução só aparece depois do toque |
 
 ## 8. Decisões
 | Data | Pergunta | Decisão |
@@ -162,7 +163,8 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Piscadinha sem xerife e sem votação? | Combinação bloqueada |
 | 30/12 | Salvar dados? | Não; só durante o uso, para não repetir palavras |
 | 30/12 | Regras das histórias? | O app mostra só enigma e solução; o grupo escolhe as regras |
-| 30/12 | Classificação das histórias? | Por dificuldade (fora da caixa), não por tom; solução sempre visível |
+| 30/12 | Classificação das histórias? | Por dificuldade (fora da caixa), não por tom |
+| 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
 
 ## 9. Questões em aberto
 - Nome definitivo do jogo.

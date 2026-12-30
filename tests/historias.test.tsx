@@ -14,14 +14,26 @@ describe('Histórias de mistério', () => {
     expect(filtrarPorDificuldade(HISTORIAS, null)).toHaveLength(HISTORIAS.length);
   });
 
-  it('abre sem jogadores e mostra enigma, dificuldade e solução juntos', () => {
+  it('R10: tem ao menos 10 histórias por dificuldade, sem título repetido', () => {
+    for (const dificuldade of ['facil', 'medio', 'dificil'] as const) {
+      expect(filtrarPorDificuldade(HISTORIAS, dificuldade).length).toBeGreaterThanOrEqual(10);
+    }
+    expect(new Set(HISTORIAS.map(({ titulo }) => titulo)).size).toBe(HISTORIAS.length);
+  });
+
+  it('CA26: abre sem jogadores e só mostra a solução depois do toque', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /Histórias/ }));
     fireEvent.click(screen.getByRole('button', { name: /Aplausos/ }));
 
     const historia = HISTORIAS.find(({ titulo }) => titulo === 'Aplausos')!;
-    for (const texto of [historia.enigma, historia.solucao, 'Fácil']) {
-      expect(screen.getByText(texto)).toBeTruthy();
-    }
+    expect(screen.getByText(historia.enigma)).toBeTruthy();
+    expect(screen.getByText('Fácil')).toBeTruthy();
+    expect(screen.queryByText(historia.solucao)).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ver solução' }));
+    expect(screen.getByText(historia.solucao)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Esconder solução' }));
+    expect(screen.queryByText(historia.solucao)).toBeNull();
   });
 });
