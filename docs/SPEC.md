@@ -2,10 +2,10 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.6 |
+| Versão do SPEC | 1.7 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação: passos 1, 2, 3 e 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: passo 4 (Piscadinha), após o usuário aprovar o teste das histórias e do Impostor |
+| Etapa atual | Etapa 3 – Implementação: passos 1, 2, 3, 4 e 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: passo 5 (Cidade dorme), após o usuário testar a Piscadinha |
 
 Plano de implementação: `docs/PLANO.md`.
 
@@ -86,6 +86,9 @@ Abre por um link, sem instalar nem criar conta.
 - **Opções:** tempo de jogo, tempo de votação, nº de assassinos, nº de xerifes, votação (sim/não), botão de emergência (sim/não).
 - **Emergência:** adianta a votação, 1 vez por partida.
 - **Exceções:** sem votação, o tempo de jogo recomeça e a emergência fica indisponível.
+- **Registro da prisão:** só vale se quem prendeu for xerife; só durante o tempo de jogo; o cronômetro pausa enquanto o grupo registra.
+- **Fim da votação:** quando o tempo acaba, o app espera o grupo marcar o votado ou "Empate" antes de recomeçar.
+- **Vitória automática do assassino:** se as saídas registradas já deixam no máximo 1 não assassino.
 - **Configuração inválida:** 0 xerifes com votação desligada (o povo não teria como vencer).
 
 ### R8 – Cidade dorme

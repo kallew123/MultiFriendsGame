@@ -232,3 +232,15 @@ input {
   border-radius: 0.75rem;
   background: var(--cartao);
 }
+
+.cronometro {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.papeis li {
+  min-height: 3rem;
+  padding-right: 1rem;
+}

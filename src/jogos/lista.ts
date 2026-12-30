@@ -1,5 +1,5 @@
 import type { ComponentType } from 'preact';
-import { EmConstrucao } from './em-construcao';
+import { Assassino } from './assassino/assassino';
 import { Historias } from './historias/historias';
 import { Impostor } from './impostor/impostor';
 
@@ -29,7 +29,7 @@ export const JOGOS: readonly Jogo[] = [
     nome: 'Assassino',
     emoji: '🔪',
     descricao: 'Encontre o assassino antes que seja tarde.',
-    Tela: EmConstrucao,
+    Tela: Assassino,
   },
   {
     id: 'historias',

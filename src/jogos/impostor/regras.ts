@@ -1,3 +1,4 @@
+import { menosDaMetade } from '../../nucleo/limites';
 import { type Aleatorio, embaralhar, sortearSemRepetir } from '../../nucleo/sorteio';
 
 export type Modo = 'categoria' | 'parecida';
@@ -51,9 +52,7 @@ export type Usados = ReadonlySet<Palavra | Par>;
 export const MINIMO_JOGADORES = 3;
 
 /** Impostores são sempre menos da metade do grupo. */
-export function maximoImpostores(totalJogadores: number): number {
-  return Math.max(1, Math.ceil(totalJogadores / 2) - 1);
-}
+export const maximoImpostores = menosDaMetade;
 
 function selecionar<T extends Item>(itens: readonly T[], config: Config): T[] {
   if (config.dificuldade === 'pesadao' && !config.maioresDe18) return [];

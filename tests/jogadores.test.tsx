@@ -30,7 +30,7 @@ describe('Cadastro de jogadores', () => {
     clicar(/Impostor/);
     clicar(/Menu/);
     clicar(/Assassino/);
-    expect(screen.getByText('Passe para Ana')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Assassino' })).toBeTruthy();
     clicar(/Menu/);
     clicar(/Jogadores \(1\)/);
     expect(screen.getByText('Ana')).toBeTruthy();
