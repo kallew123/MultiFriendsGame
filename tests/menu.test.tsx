@@ -7,17 +7,17 @@ afterEach(cleanup);
 describe('Menu', () => {
   it('mostra os três jogos', () => {
     render(<App />);
-    for (const nome of [/Impostor/, /Assassino/, /Histórias de mistério/]) {
+    for (const nome of ['O Mentiroso', 'O Assassino', 'As Histórias']) {
       expect(screen.getByRole('button', { name: nome })).toBeTruthy();
     }
   });
 
   it('abre um jogo e volta ao menu', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /Impostor/ }));
-    expect(screen.getByRole('heading', { name: 'Impostor' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'O Mentiroso' }));
+    expect(screen.getByRole('heading', { name: 'O Mentiroso' })).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: /Menu/ }));
-    expect(screen.getByRole('heading', { name: 'MultiFriendsGame' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'MyFriendsGame' })).toBeTruthy();
   });
 });

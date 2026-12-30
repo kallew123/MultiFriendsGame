@@ -1,11 +1,11 @@
-# Especificação – MultiFriendsGame (nome provisório)
+# Especificação – MyFriendsGame (pasta e repositório: MultiFriendsGame)
 
 | Item | Informação |
 |---|---|
 | Versão do SPEC | 2.1 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação: passos 1 a 6 de 8 concluídos; passo 7 escrito (87 histórias, palavras e pares do Impostor), faltando o usuário revisar as palavras. Próximo: repaginar o visual (parte do passo 8), aguardando as ideias que o usuário fará no Canva |
+| Etapa atual | Etapa 3 – Implementação: passos 1 a 6 de 8 concluídos; passo 7 escrito (87 histórias, palavras e pares do Impostor), faltando o usuário revisar as palavras. Próximo: repaginar o visual (parte do passo 8), menu e cores por jogo feitos, faltando o usuário aprovar |
 
 Plano de implementação: `docs/PLANO.md`.
 
@@ -15,9 +15,9 @@ Abre por um link, sem instalar nem criar conta.
 
 ## 2. Escopo
 ### Dentro do escopo (v1)
-- **Impostor:** modos Categoria e Palavra parecida.
+- **Impostor** (no menu, "O Mentiroso"): modos Categoria e Palavra parecida.
 - **Assassino:** modos Piscadinha e Cidade dorme.
-- **Histórias de mistério.**
+- **Histórias de mistério** (no menu, "As Histórias").
 - Cadastro de jogadores, compartilhado entre os jogos.
 - Funcionar sem internet depois da primeira abertura.
 - Cada jogo em módulo separado, para facilitar a inclusão de outros.
@@ -174,9 +174,11 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Nível acima do difícil? | Impossível: 20 histórias com texto maior |
 | 30/12 | Registrar prisões na Piscadinha? | Não; resolvidas na hora pelo grupo |
 | 30/12 | Visual? | Menu diferente do comum; ao escolher um jogo, o visual muda por completo. O usuário desenha as ideias no Canva |
+| 30/12 | Nome e menu? | MyFriendsGame; menu com o fundo e os três botões desenhados pelo usuário (`src/imagens/`). Nas telas de cada jogo, as cores do botão |
 | 30/12 | Pesadão é dificuldade ou categoria? | Categoria, só de conteúdo sexual |
 | 30/12 | Categorias do Impostor? | 18, com muitas palavras (sugeridas pelo Claude; o usuário revisa) |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
 
 ## 9. Questões em aberto
-- Nome definitivo do jogo.
+- Dentro do jogo, trocar também o papel "impostor" por "mentiroso"?
+- Licença dos desenhos do Canva: conferir antes de publicar.

@@ -27,10 +27,10 @@ describe('Cadastro de jogadores', () => {
     fireEvent.input(screen.getByLabelText('Nome do jogador'), { target: { value: 'Ana' } });
     clicar(/Adicionar/);
     clicar(/Menu/);
-    clicar(/Impostor/);
+    clicar(/O Mentiroso/);
     clicar(/Menu/);
     clicar(/Assassino/);
-    expect(screen.getByRole('heading', { name: 'Assassino' })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'O Assassino' })).toBeTruthy();
     clicar(/Menu/);
     clicar(/Jogadores \(1\)/);
     expect(screen.getByText('Ana')).toBeTruthy();
