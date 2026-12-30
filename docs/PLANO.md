@@ -14,7 +14,7 @@ Status: aprovado em 30/12/2026 (Portão 2). Regras e critérios (CA) em `docs/SP
 ## Estrutura
 ```
 src/
-  nucleo/       sorteio, jogadores, cronômetro
+  nucleo/       sorteio, sessão (dados só com o app aberto), jogadores, cronômetro
   componentes/  botão de segurar, passagem do celular, opções
   jogos/
     impostor/   regras.ts, telas, conteúdo

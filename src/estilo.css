@@ -187,3 +187,41 @@ input {
 .historia small {
   color: var(--texto-suave);
 }
+
+.opcao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.opcao input {
+  flex: none;
+  width: 1.5rem;
+  min-height: 1.5rem;
+  accent-color: var(--destaque);
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contador button {
+  min-width: 3rem;
+}
+
+.aviso {
+  margin-bottom: 1.25rem;
+  padding: 0 1rem 1rem;
+  border: 1px solid var(--erro);
+  border-radius: 0.75rem;
+}
+
+.detalhe {
+  margin: 0.75rem 0 0;
+  color: var(--texto-suave);
+  font-size: 1.125rem;
+}

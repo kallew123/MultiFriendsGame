@@ -1,6 +1,7 @@
 import type { ComponentType } from 'preact';
 import { EmConstrucao } from './em-construcao';
 import { Historias } from './historias/historias';
+import { Impostor } from './impostor/impostor';
 
 export interface PropsJogo {
   jogadores: readonly string[];
@@ -21,7 +22,7 @@ export const JOGOS: readonly Jogo[] = [
     nome: 'Impostor',
     emoji: '🕵️',
     descricao: 'Descubra quem não sabe a palavra.',
-    Tela: EmConstrucao,
+    Tela: Impostor,
   },
   {
     id: 'assassino',
