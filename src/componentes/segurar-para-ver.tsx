@@ -31,6 +31,7 @@ export function SegurarParaVer({ children, aoVer }: Props) {
       <button
         type="button"
         class="principal segurar"
+        data-sem-som
         onPointerDown={mostrar}
         onPointerUp={esconder}
         onPointerCancel={esconder}

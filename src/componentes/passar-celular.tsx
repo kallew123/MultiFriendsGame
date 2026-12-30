@@ -33,14 +33,15 @@ export function PassarCelular({ jogadores, segredoDe, acaoDe, terminouAcao, aoTe
   }
 
   return (
-    <section class="passagem">
+    <section class="passagem" key={jogador}>
       <h2>Passe para {jogador}</h2>
       {segredoDe && (
         <SegurarParaVer key={jogador} aoVer={() => setViu(true)}>
           {segredoDe(jogador)}
         </SegurarParaVer>
       )}
-      {acaoDe?.(jogador)}
+      {/* Sem som: o barulho da escolha poderia entregar o papel de alguém. */}
+      {acaoDe && <div data-sem-som>{acaoDe(jogador)}</div>}
       <button type="button" disabled={!pronto} onClick={avancar}>
         Pronto
       </button>

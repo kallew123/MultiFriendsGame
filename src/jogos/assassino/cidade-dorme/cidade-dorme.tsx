@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
+import { useMusicaBaixa } from '../../../musica/use-musica';
 import { useSessao } from '../../../nucleo/sessao';
 import type { PropsJogo } from '../../lista';
 import { Resultado } from '../resultado';
@@ -37,6 +38,7 @@ interface Props extends PropsJogo {
 export function CidadeDorme({ jogadores, seletorDeModo }: Props) {
   const [config, setConfig] = useSessao('cidadeDorme.config', CONFIG_PADRAO);
   const [partida, setPartida] = useState<Partida | null>(null);
+  useMusicaBaixa(partida !== null && !partida.vencedor);
   const comecar = () => setPartida(criarPartida(config, jogadores));
 
   if (!partida) {

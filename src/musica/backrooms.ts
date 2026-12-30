@@ -16,7 +16,7 @@ const MELODIA = [
   [25.3, 67], [27.9, 71],
 ] as const;
 
-/** Sala vazia: zumbido de lâmpada, acordes longos e piano de fita velha. Menu e Histórias. */
+/** Sala vazia: zumbido de lâmpada, acordes longos e piano de fita velha. Menu e Jogadores. */
 export const BACKROOMS: Faixa = {
   duracao: ACORDES.length * DURACAO_ACORDE,
   volume: 1,

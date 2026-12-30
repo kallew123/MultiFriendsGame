@@ -21,10 +21,10 @@ import textoAssassino from '../imagens/texto-assassino.webp';
 import textoHistorias from '../imagens/texto-historias.webp';
 import textoMentiroso from '../imagens/texto-mentiroso.webp';
 import xerife from '../imagens/xerife.webp';
-import { BACKROOMS } from '../musica/backrooms';
 import { DETETIVE } from '../musica/detetive';
 import type { Faixa } from '../musica/estudio';
 import { HALLOWEEN } from '../musica/halloween';
+import { NATUREZA } from '../musica/natureza';
 import { Assassino } from './assassino/assassino';
 import { Historias } from './historias/historias';
 import { Impostor } from './impostor/impostor';
@@ -96,7 +96,7 @@ export const JOGOS: readonly Jogo[] = [
         { imagem: fantasminha, esquerda: 60, topo: 84, largura: 19 },
       ],
     },
-    musica: BACKROOMS,
+    musica: NATUREZA,
     Tela: Historias,
   },
 ];

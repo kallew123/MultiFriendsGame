@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { Fichas } from '../../componentes/opcoes';
+import { useMusicaBaixa } from '../../musica/use-musica';
 import { HISTORIAS } from './conteudo';
 import { type Dificuldade, filtrarPorDificuldade, type Historia, NOME_DIFICULDADE } from './regras';
 
@@ -38,6 +39,7 @@ export function Historias() {
 
 function HistoriaAberta({ historia, aoFechar }: { historia: Historia; aoFechar: () => void }) {
   const [mostrarSolucao, setMostrarSolucao] = useState(false);
+  useMusicaBaixa(true);
 
   return (
     <article class="historia">

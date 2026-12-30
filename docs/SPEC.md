@@ -179,7 +179,8 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Ambiente de cada jogo? | O usuário desenha: 1 fundo para o Impostor e 1 para o Assassino (feitos, com cortinas e olhos animados) e, aos poucos, 1 para cada história. História sem fundo próprio usa o roxo |
 | 30/12 | Papel "impostor" na tela? | "Mentiroso" |
 | 30/12 | Desenhos do Canva? | Só elementos gratuitos, nenhum Pro (informado pelo usuário) |
-| 30/12 | Música por jogo? | Mentiroso: jazz de detetive. Assassino: valsa de Halloween. Menu e Histórias: backrooms. Todas originais, só no estilo; não copiar melodias conhecidas |
+| 30/12 | Música por jogo? | Mentiroso: jazz de detetive. Assassino: valsa de Halloween. Histórias: natureza, com pássaros. Menu: backrooms. Abaixa durante a partida e ao ler uma história. Todas originais, só no estilo; não copiar melodias conhecidas |
+| 30/12 | Sons e transições? | Som em cada botão e no fim do tempo; cortina abrindo ao trocar de tela. O botão de som desliga tudo. A escolha secreta não tem som, para não revelar papéis |
 | 30/12 | Pesadão é dificuldade ou categoria? | Categoria, só de conteúdo sexual |
 | 30/12 | Categorias do Impostor? | 18, com muitas palavras (sugeridas pelo Claude; o usuário revisa) |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |

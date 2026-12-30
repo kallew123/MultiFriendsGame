@@ -76,6 +76,29 @@ button {
   color: inherit;
   font: inherit;
   cursor: pointer;
+  transition:
+    transform 0.12s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+button:active:not(:disabled, .segurar) {
+  transform: scale(0.95);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+/* O conteúdo sobe de leve ao aparecer. */
+.passagem,
+.historia,
+.menu,
+.solucao,
+.aviso {
+  animation: surgir 0.35s ease-out;
 }
 
 .voltar {
@@ -220,11 +243,6 @@ button {
   min-height: 0;
   padding: 0;
   background: none;
-  transition: transform 0.1s;
-}
-
-.arte-botao:active {
-  transform: scale(0.95);
 }
 
 .arte {
@@ -293,6 +311,63 @@ h1 .arte {
   min-height: 2.5rem;
 }
 
+/* Cortina que se abre a cada troca de tela, com as cores do destino. */
+.abertura {
+  --clara: #5ce3e6;
+  --escura: #1c696d;
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.abertura-impostor {
+  --clara: #ff3131;
+  --escura: #661414;
+}
+
+.abertura-assassino {
+  --clara: #da7b67;
+  --escura: #c16252;
+}
+
+.abertura-historias {
+  --clara: #7a0090;
+  --escura: #45145a;
+}
+
+.abertura span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 51%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--escura) 0 1.5rem, var(--clara) 1.5rem 3rem);
+  transform-origin: left;
+  animation: abrir 0.7s 0.08s ease-in both;
+}
+
+.abertura span + span {
+  right: 0;
+  left: auto;
+  transform-origin: right;
+}
+
+@keyframes abrir {
+  to {
+    transform: scaleX(0);
+    visibility: hidden;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
 @keyframes olhar {
   0% {
     opacity: 0;
@@ -327,6 +402,11 @@ h1 .arte {
   *,
   *::before {
     animation: none !important;
+    transition: none !important;
+  }
+
+  .abertura {
+    display: none;
   }
 }
 

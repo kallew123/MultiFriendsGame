@@ -13,20 +13,32 @@ type Tela = 'menu' | 'jogadores' | Jogo;
 
 export function App() {
   const [tela, setTela] = useState<Tela>('menu');
+  const idDaTela = typeof tela === 'object' ? tela.id : tela;
   const musica = useMusica(typeof tela === 'object' ? tela.musica : BACKROOMS);
   return (
     <>
       <TelaAtual tela={tela} aoMudar={setTela} />
+      <Abertura key={idDaTela} id={idDaTela} />
       <button
         type="button"
         class="som"
-        aria-label="Música"
+        aria-label="Som"
         aria-pressed={musica.ligada}
         onClick={musica.alternar}
       >
         {musica.ligada ? '🔊' : '🔇'}
       </button>
     </>
+  );
+}
+
+/** Cortina que se abre a cada troca de tela. */
+function Abertura({ id }: { id: string }) {
+  return (
+    <div class={`abertura abertura-${id}`} aria-hidden="true">
+      <span />
+      <span />
+    </div>
   );
 }
 

@@ -30,6 +30,8 @@ export interface Nota {
   sustentada?: boolean;
   /** Frequência de onde a nota escorrega até a sua. */
   deslizaDe?: number;
+  /** Segundos que o escorregão leva. */
+  deslize?: number;
 }
 
 /** Instrumentos e efeitos de uma faixa, ligados a uma saída de som. */
@@ -57,11 +59,11 @@ export class Estudio {
     this.continuo('sine', efeitos.vibrato.velocidade).connect(this.oscilacao);
   }
 
-  nota({ onda, frequencia, inicio, duracao, volume, ataque = 0.01, sustentada, deslizaDe }: Nota) {
+  nota({ onda, frequencia, inicio, duracao, volume, ataque = 0.01, sustentada, deslizaDe, deslize = 0.09 }: Nota) {
     const oscilador = this.contexto.createOscillator();
     oscilador.type = onda;
     oscilador.frequency.setValueAtTime(deslizaDe ?? frequencia, inicio);
-    if (deslizaDe) oscilador.frequency.exponentialRampToValueAtTime(frequencia, inicio + 0.09);
+    if (deslizaDe) oscilador.frequency.exponentialRampToValueAtTime(frequencia, inicio + deslize);
     this.oscilacao.connect(oscilador.detune);
 
     const envelope = this.criarVolume(0);

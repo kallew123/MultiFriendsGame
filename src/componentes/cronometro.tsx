@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { tocarEfeito } from '../musica/mesa';
 import { useTelaAcesa } from '../nucleo/tela-acesa';
 
 const INTERVALO_MS = 250;
@@ -30,6 +31,7 @@ export function Cronometro({ segundos, pausado = false, aoAcabar }: Props) {
       setRestante(falta);
       if (falta > 0) return;
       clearInterval(intervalo);
+      tocarEfeito('tempo');
       aoAcabarAtual.current?.();
     }, INTERVALO_MS);
     return () => clearInterval(intervalo);

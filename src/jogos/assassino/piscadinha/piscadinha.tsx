@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { PassarCelular } from '../../../componentes/passar-celular';
+import { useMusicaBaixa } from '../../../musica/use-musica';
 import { useSessao } from '../../../nucleo/sessao';
 import type { PropsJogo } from '../../lista';
 import { Resultado } from '../resultado';
@@ -44,6 +45,7 @@ export function Piscadinha({ jogadores, seletorDeModo }: Props) {
   const [config, setConfig] = useSessao('piscadinha.config', CONFIG_PADRAO);
   const [fase, setFase] = useState<Fase>('opcoes');
   const [partida, setPartida] = useState<Partida | null>(null);
+  useMusicaBaixa(fase !== 'opcoes' && !partida?.vencedor);
 
   function comecar() {
     setPartida(criarPartida(config, jogadores));

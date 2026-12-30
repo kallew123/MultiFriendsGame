@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { PassarCelular } from '../../componentes/passar-celular';
 import { useSessao } from '../../nucleo/sessao';
+import { useMusicaBaixa } from '../../musica/use-musica';
 import type { PropsJogo } from '../lista';
 import { CATEGORIAS_LIVRES, CONTEUDO } from './conteudo';
 import { OpcoesImpostor } from './opcoes-impostor';
@@ -23,6 +24,7 @@ export function Impostor({ jogadores }: PropsJogo) {
   const [usados, setUsados] = useSessao<Usados>('impostor.usados', new Set());
   const [fase, setFase] = useState<Fase>('opcoes');
   const [partida, setPartida] = useState<Partida | null>(null);
+  useMusicaBaixa(fase === 'passagem' || fase === 'conversa');
 
   function comecar() {
     const nova = criarPartida(config, jogadores, CONTEUDO, usados);
