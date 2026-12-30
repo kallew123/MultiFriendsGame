@@ -5,7 +5,7 @@
 | Versão do SPEC | 2.1 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação: passos 1 a 6 de 8 concluídos; passo 7 escrito (87 histórias, palavras e pares do Impostor), faltando o usuário revisar as palavras. Próximo: repaginar o visual (parte do passo 8), menu e cores por jogo feitos, faltando o usuário aprovar |
+| Etapa atual | Etapa 3 – Implementação, passo 8 de 8: visual, músicas, sons e transições prontos e aprovados pelo usuário (falta ouvir os pássaros gravados e os sons variados). **Próximo: uso sem internet (CA04)** com `vite-plugin-pwa`, já instalado e não configurado; incluir `.webp` e `.mp3` no que fica guardado. Depois: etapas 4 a 6. Em paralelo, o usuário desenha o fundo da lista de histórias e, aos poucos, o de cada história, e revisa palavras e pares jogando. Falta testar em celular real |
 
 Plano de implementação: `docs/PLANO.md`.
 
