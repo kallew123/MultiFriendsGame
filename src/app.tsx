@@ -6,15 +6,17 @@ import { Cenario, Cortinas, type DadosCenario } from './componentes/cenario';
 import cortinaDireita from './imagens/cortina-direita.webp';
 import cortinaEsquerda from './imagens/cortina-esquerda.webp';
 import { JOGOS, type Jogo } from './jogos/lista';
-import { useMusica } from './nucleo/musica';
+import { BACKROOMS } from './musica/backrooms';
+import { useMusica } from './musica/use-musica';
 
 type Tela = 'menu' | 'jogadores' | Jogo;
 
 export function App() {
-  const musica = useMusica();
+  const [tela, setTela] = useState<Tela>('menu');
+  const musica = useMusica(typeof tela === 'object' ? tela.musica : BACKROOMS);
   return (
     <>
-      <Telas />
+      <TelaAtual tela={tela} aoMudar={setTela} />
       <button
         type="button"
         class="som"
@@ -28,12 +30,16 @@ export function App() {
   );
 }
 
-function Telas() {
-  const [tela, setTela] = useState<Tela>('menu');
-  const [jogadores, setJogadores] = useState<string[]>([]);
-  const voltar = () => setTela('menu');
+interface PropsTelaAtual {
+  tela: Tela;
+  aoMudar: (tela: Tela) => void;
+}
 
-  if (tela === 'menu') return <Menu totalJogadores={jogadores.length} aoEscolher={setTela} />;
+function TelaAtual({ tela, aoMudar }: PropsTelaAtual) {
+  const [jogadores, setJogadores] = useState<string[]>([]);
+  const voltar = () => aoMudar('menu');
+
+  if (tela === 'menu') return <Menu totalJogadores={jogadores.length} aoEscolher={aoMudar} />;
 
   if (tela === 'jogadores') {
     return (

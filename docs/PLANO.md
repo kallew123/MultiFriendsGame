@@ -20,6 +20,7 @@ src/
     impostor/   regras.ts, telas, conteúdo
     assassino/  comum.ts, piscadinha/, cidade-dorme/
     historias/  regras.ts, telas, conteúdo
+  musica/       faixas geradas por código e troca conforme a tela
   app.tsx       menu e navegação
 tests/          um arquivo por jogo, com o ID do CA no nome do teste
 ```

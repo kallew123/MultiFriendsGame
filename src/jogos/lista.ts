@@ -21,6 +21,10 @@ import textoAssassino from '../imagens/texto-assassino.webp';
 import textoHistorias from '../imagens/texto-historias.webp';
 import textoMentiroso from '../imagens/texto-mentiroso.webp';
 import xerife from '../imagens/xerife.webp';
+import { BACKROOMS } from '../musica/backrooms';
+import { DETETIVE } from '../musica/detetive';
+import type { Faixa } from '../musica/estudio';
+import { HALLOWEEN } from '../musica/halloween';
 import { Assassino } from './assassino/assassino';
 import { Historias } from './historias/historias';
 import { Impostor } from './impostor/impostor';
@@ -36,6 +40,7 @@ export interface Jogo {
   arte: Arte;
   /** Sem cenário, a tela do jogo usa só as cores do tema. */
   cenario?: DadosCenario;
+  musica: Faixa;
   Tela: ComponentType<PropsJogo>;
 }
 
@@ -57,6 +62,7 @@ export const JOGOS: readonly Jogo[] = [
       cortinas: [cortinaEsquerdaMentiroso, cortinaDireitaMentiroso],
       olhos: { imagens: [olhosAMentiroso, olhosBMentiroso], esquerda: 35.29, topo: 18.75, largura: 28.64 },
     },
+    musica: DETETIVE,
     Tela: Impostor,
   },
   {
@@ -75,6 +81,7 @@ export const JOGOS: readonly Jogo[] = [
       cortinas: [cortinaEsquerdaAssassino, cortinaDireitaAssassino],
       olhos: { imagens: [olhosAAssassino, olhosBAssassino], esquerda: 36.14, topo: 16.75, largura: 27.72 },
     },
+    musica: HALLOWEEN,
     Tela: Assassino,
   },
   {
@@ -89,6 +96,7 @@ export const JOGOS: readonly Jogo[] = [
         { imagem: fantasminha, esquerda: 60, topo: 84, largura: 19 },
       ],
     },
+    musica: BACKROOMS,
     Tela: Historias,
   },
 ];
