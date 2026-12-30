@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  --fundo: #15131f;
+  --cartao: #252136;
+  --texto: #f4f1fb;
+  --texto-suave: #b8b1cc;
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+main {
+  max-width: 30rem;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+}
+
+button {
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--cartao);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.voltar {
+  padding: 0 1rem;
+}
+
+.menu {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartao {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  text-align: left;
+}
+
+.cartao small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--texto-suave);
+}
+
+.emoji {
+  font-size: 2rem;
+}

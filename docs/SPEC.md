@@ -1,0 +1,163 @@
+# Especificação – MultiFriendsGame (nome provisório)
+
+| Item | Informação |
+|---|---|
+| Versão do SPEC | 1.0 |
+| Data | 30/12/2026 |
+| Status | Aprovado (Portão 1, 30/12/2026) |
+| Etapa atual | Etapa 3 – Implementação, passo 1 de 8 concluído. Próximo: passo 2 |
+
+Plano de implementação: `docs/PLANO.md`.
+
+## 1. Objetivo
+Coletânea de jogos para amigos jogarem **juntos, no mesmo lugar, com um único celular**.
+Abre por um link, sem instalar nem criar conta.
+
+## 2. Escopo
+### Dentro do escopo (v1)
+- **Impostor:** modos Categoria e Palavra parecida.
+- **Assassino:** modos Piscadinha e Cidade dorme.
+- **Histórias de mistério.**
+- Cadastro de jogadores, compartilhado entre os jogos.
+- Funcionar sem internet depois da primeira abertura.
+- Cada jogo em módulo separado, para facilitar a inclusão de outros.
+
+### Fora do escopo (v1)
+- Jogo online, contas, servidor e banco de dados.
+- Modo tela central (TV) + celulares: ideia para versão futura.
+- Placar entre partidas, anúncios e pagamentos.
+
+## 3. Entradas
+| Entrada | Origem | Formato |
+|---|---|---|
+| Nomes e opções da partida | Digitados no celular | Texto, números, liga/desliga |
+| Palavras (Categoria) | Arquivo do projeto | categoria, dificuldade, palavra, explicação, dica, emoji |
+| Palavras (Parecida) | Arquivo do projeto | categoria, dificuldade, par de palavras |
+| Histórias | Arquivo do projeto | título, tom, enigma, solução |
+
+## 4. Saídas
+| Saída | Destino |
+|---|---|
+| Papel ou palavra secreta | Tela, uma pessoa por vez |
+| Texto da rodada e resultado | Tela |
+| Jogadores, opções e conteúdo já usado | Memória do navegador, só naquele celular |
+
+## 5. Regras de negócio
+
+### R1 – Passagem do celular
+- **Regra:** a tela mostra "Passe para <nome>"; o segredo só aparece enquanto a pessoa segura o botão.
+- **Exceções:** se o app sair de foco, o segredo é escondido.
+
+### R2 – Jogadores
+- **Regra:** a lista fica salva e vale para todos os jogos.
+- **Exceções:** nome vazio ou repetido é recusado (ignora maiúsculas e espaços nas pontas).
+
+### R3 – Impostor: regras comuns
+- **Regra:** o grupo dá dicas em voz alta e aponta o impostor. O celular só revela a resposta no final.
+- **Limites:** mínimo de 3 jogadores. Impostores configuráveis (padrão 1), sempre menos da metade do grupo.
+- **Conteúdo:** palavra não se repete até a seleção acabar; depois reinicia.
+- **Categorias:** Famosos, Comidas, Games, Objetos, Ações e outras. Dá para escolher várias.
+- **Dificuldades:** Normal (palavras comuns), Difícil, Pesadão (R5).
+
+### R4 – Impostor: modos
+- **Categoria:** o impostor sabe que é o impostor. Opções independentes: "mostrar categoria" e "mostrar dica" (dica curta + emoji parecido).
+- **Categoria, Difícil:** quem não é impostor vê também a explicação da palavra.
+- **Palavra parecida:** o impostor recebe a outra palavra do par e **não** é avisado. Sem dicas.
+
+### R5 – Pesadão (+18)
+- **Regra:** humor adulto, só em texto. Desligado até alguém confirmar o aviso de +18.
+- **Exceções:** sem pessoas reais, menores de idade ou ofensas a grupos.
+
+### R6 – Assassino: regras comuns
+- **Limites:** mínimo de 4 jogadores; assassinos sempre menos da metade; ao menos 1 cidadão.
+- **Sorteio:** totalmente aleatório; não depende de partidas anteriores.
+- **Prisão (xerife ou detetive):** quem é preso sai, seja assassino ou não. Se era inocente, quem prendeu **também** sai.
+- **Voto em inocente:** opção "o jogo continua" (padrão; o votado sai) ou "assassino vence".
+- **Empate na votação:** ninguém sai.
+- **Vitória do povo:** todos os assassinos foram pegos. Tem prioridade se as duas vitórias ocorrerem juntas.
+
+### R7 – Piscadinha
+- **Papéis:** assassino, xerife, cidadão. O celular entrega os papéis e fica no centro com o cronômetro.
+- **Morte:** o assassino pisca; a vítima abaixa a cabeça. O app não registra essas mortes.
+- **Prisão:** o xerife não pisca. Fala "Preso em nome da lei!" e o grupo registra no app quem prendeu e quem foi preso.
+- **Ciclo:** tempo de jogo → votação (outro tempo) → sem encerramento, volta ao tempo de jogo com os mesmos papéis.
+- **Votação:** presencial; o grupo marca no app quem foi votado.
+- **Vitória do assassino:** resta no máximo 1 não assassino vivo; o grupo toca em "Assassino venceu".
+- **Opções:** tempo de jogo, tempo de votação, nº de assassinos, nº de xerifes, votação (sim/não), botão de emergência (sim/não).
+- **Emergência:** adianta a votação, 1 vez por partida.
+- **Exceções:** sem votação, o tempo de jogo recomeça e a emergência fica indisponível.
+- **Configuração inválida:** 0 xerifes com votação desligada (o povo não teria como vencer).
+
+### R8 – Cidade dorme
+- **Papéis:** assassino, detetive, anjo, cidadão. Todos de olhos abertos.
+- **Turno:** o celular passa por todos os vivos, um por vez:
+  - assassino escolhe a vítima e vê quem são os outros assassinos;
+  - detetive prende alguém ou passa a vez;
+  - anjo protege alguém, inclusive a si mesmo, mas não a mesma pessoa duas noites seguidas;
+  - cidadão faz um toque falso ("de quem você suspeita?"), sem efeito.
+- **Resolução:** as ações valem ao mesmo tempo, mesmo se o autor sair nessa noite. O anjo salva do assassino, não da prisão.
+- **Vários assassinos:** morre o mais escolhido; em empate, sorteio entre os empatados.
+- **Fim da rodada:** texto contando o que aconteceu, depois tempo de discussão e votação.
+- **Votação (opção):** secreta no celular, ou presencial, com botão "Descoberto" e escolha do votado.
+- **Vitória do assassino:** assassinos vivos ≥ demais vivos.
+- **Opções:** nº de cada papel, tempo de discussão, tipo de votação, revelar papel de quem sai (padrão: sim).
+
+### R9 – Histórias de mistério
+- **Regra:** o narrador lê o enigma e só ele vê a solução (segurando o botão). Os outros perguntam; respostas: "sim", "não", "irrelevante".
+- **Limites:** mínimo de 2 pessoas; não exige cadastro.
+- **Tons:** leve, sombria, engraçada, fora da caixa, óbvia. Dá para filtrar por tom.
+- **Exceções:** histórias já jogadas ficam marcadas, mas podem ser repetidas.
+
+### R10 – Conteúdo
+- **Regra:** textos próprios; não copiar cartas nem marcas de jogos existentes. O usuário revisa.
+- **Quantidade mínima (v1):** 6 categorias com 20 palavras Normal e 20 Difícil cada; 40 Pesadão; 60 pares; 30 histórias.
+
+## 6. Restrições técnicas
+- **Onde roda:** navegador de celular (Android e iPhone).
+- **Hospedagem:** GitHub Pages. Login do GitHub neste computador ainda não feito (verificado em 29/12); necessário só para publicar.
+- **Segurança:** sem credenciais. Código e soluções ficam públicos (aceito pelo usuário).
+
+## 7. Critérios de aceite
+| ID | Dada a entrada | A saída deve ser |
+|---|---|---|
+| CA01 | Cadastrar "Ana" e depois " ana " | O segundo é recusado |
+| CA02 | Segurar e soltar o botão do segredo | Aparece ao segurar, some ao soltar |
+| CA03 | Fechar e reabrir o app | Jogadores e opções continuam salvos |
+| CA04 | Celular sem internet, após a 1ª abertura | Todos os jogos funcionam |
+| CA05 | Impostor Categoria, 5 jogadores, 1 impostor | 4 veem a mesma palavra; 1 vê que é o impostor |
+| CA06 | Categoria e dica desligadas | O impostor não vê nenhuma pista |
+| CA07 | Categoria, Difícil, dica ligada | Os demais veem palavra + explicação; o impostor vê dica + emoji |
+| CA08 | Palavra parecida, 5 jogadores | 4 veem uma palavra, 1 vê a outra do par, sem aviso |
+| CA09 | Pesadão sem confirmar o aviso | Nenhuma palavra Pesadão é sorteada |
+| CA10 | Seleção com 20 palavras, 20 rodadas | Nenhuma palavra repetida |
+| CA11 | 6 jogadores com 3 assassinos | Configuração recusada |
+| CA12 | Piscadinha: xerife prende o único assassino | Povo vence |
+| CA13 | Piscadinha: xerife prende um cidadão | Xerife e cidadão saem; o jogo continua |
+| CA14 | Piscadinha: os dois tempos acabam sem encerramento | O tempo de jogo recomeça, com os mesmos papéis |
+| CA15 | Piscadinha: segunda emergência na partida | Indisponível |
+| CA16 | Voto em inocente, opção "assassino vence" | A partida acaba com vitória do assassino |
+| CA17 | Voto em inocente, opção "o jogo continua" | O votado sai e começa outra rodada |
+| CA18 | Cidade dorme: assassino e anjo escolhem Bia | Bia sobrevive e o texto conta que alguém foi salvo |
+| CA19 | Cidade dorme: anjo repete a pessoa na noite seguinte | Escolha indisponível |
+| CA20 | Cidade dorme: detetive prende inocente | Os dois saem |
+| CA21 | Cidade dorme: sobram 1 assassino e 1 cidadão | Assassino vence |
+| CA22 | Votação secreta com empate | Ninguém sai |
+| CA23 | "Revelar papel" desligado e alguém sai | O texto não mostra o papel |
+| CA24 | Histórias filtradas por "engraçada" | Só aparecem histórias desse tom |
+| CA25 | Piscadinha: 0 xerifes e votação desligada | Configuração recusada |
+
+## 8. Decisões
+| Data | Pergunta | Decisão |
+|---|---|---|
+| 29/12 | Como jogar juntos? | Um celular passado de mão em mão; sem online |
+| 29/12 | Plataforma e público? | Navegador, por link, só amigos |
+| 29/12 | Jogos da v1? | Os três, com 5 modos |
+| 29/12 | Hospedagem? | GitHub Pages: o usuário já tem conta e aceita código público |
+| 29/12 | Voto em inocente? | Opção da partida |
+| 29/12 | Prisão errada? | Saem quem prendeu e quem foi preso |
+| 29/12 | Revelar papel? | Opção da partida, ligada por padrão |
+| 29/12 | Conteúdo? | Claude escreve, em tons variados; o usuário revisa |
+| 30/12 | Piscadinha sem xerife e sem votação? | Combinação bloqueada |
+
+## 9. Questões em aberto
+- Nome definitivo do jogo.

@@ -1,0 +1,35 @@
+import type { ComponentType } from 'preact';
+import { EmConstrucao } from './em-construcao';
+
+export interface Jogo {
+  id: string;
+  nome: string;
+  emoji: string;
+  descricao: string;
+  Tela: ComponentType;
+}
+
+/** Jogos do menu. Para incluir outro, basta acrescentar um item. */
+export const JOGOS: readonly Jogo[] = [
+  {
+    id: 'impostor',
+    nome: 'Impostor',
+    emoji: '🕵️',
+    descricao: 'Descubra quem não sabe a palavra.',
+    Tela: EmConstrucao,
+  },
+  {
+    id: 'assassino',
+    nome: 'Assassino',
+    emoji: '🔪',
+    descricao: 'Encontre o assassino antes que seja tarde.',
+    Tela: EmConstrucao,
+  },
+  {
+    id: 'historias',
+    nome: 'Histórias de mistério',
+    emoji: '📖',
+    descricao: 'Faça perguntas e desvende o enigma.',
+    Tela: EmConstrucao,
+  },
+];
