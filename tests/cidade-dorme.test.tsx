@@ -106,6 +106,13 @@ describe('Cidade dorme: regras', () => {
     expect(() => noite(partida, {})).toThrow();
   });
 
+  it('o anjo pode escolher a si mesmo; o detetive, não', () => {
+    const partida = criar();
+    expect(podeEscolher(partida, 'Gabi', 'Gabi')).toBe(true);
+    expect(podeEscolher(partida, 'Davi', 'Davi')).toBe(false);
+    expect(podeEscolher(partida, 'Davi', 'Bia')).toBe(true);
+  });
+
   it('CA22: votação secreta com empate não tira ninguém', () => {
     const votacao = acabarDiscussao(noite(criar(), { Ana: 'Bia', Gabi: 'Bia' }));
     const empate = apurarVotos(votacao, new Map([['Ana', 'Bia'], ['Bia', 'Ana'], ['Caio', null]]));

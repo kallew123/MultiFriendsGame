@@ -94,7 +94,7 @@ Abre por um link, sem instalar nem criar conta.
 - **Papéis:** assassino, detetive, anjo, cidadão. Todos de olhos abertos.
 - **Turno:** o celular passa por todos os vivos, um por vez:
   - assassino escolhe a vítima e vê quem são os outros assassinos;
-  - detetive prende alguém ou passa a vez;
+  - detetive prende alguém (não a si mesmo) ou passa a vez;
   - anjo protege alguém, inclusive a si mesmo, mas não a mesma pessoa duas noites seguidas;
   - cidadão faz um toque falso ("de quem você suspeita?"), sem efeito.
 - **Resolução:** as ações valem ao mesmo tempo, mesmo se o autor sair nessa noite. O anjo salva do assassino, não da prisão.
@@ -103,7 +103,7 @@ Abre por um link, sem instalar nem criar conta.
 - **Votação (opção):** secreta no celular, ou presencial, com botão "Descoberto" e escolha do votado.
 - **Escolhas:** só o assassino é obrigado a escolher; os demais podem tocar em "Ninguém". Assassino não ataca outro assassino.
 - **Votação secreta:** "Ninguém" conta como voto; não se vota em si mesmo.
-- **Revelar papel desligado:** o texto lista quem saiu, sem o motivo, que entregaria o papel.
+- **Revelar papel desligado:** o texto lista quem saiu, sem o motivo, que entregaria o papel. Se era o último assassino, a vitória do povo é a surpresa.
 - **Vitória do assassino:** assassinos vivos ≥ demais vivos.
 - **Opções:** nº de cada papel, tempo de discussão, tipo de votação, revelar papel de quem sai (padrão: sim).
 
