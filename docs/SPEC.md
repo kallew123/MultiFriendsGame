@@ -5,7 +5,7 @@
 | Versão do SPEC | 1.9 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação: passos 1 a 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: repaginar o visual (parte do passo 8), a pedido do usuário; depois o conteúdo do Impostor |
+| Etapa atual | Etapa 3 – Implementação: passos 1 a 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: repaginar o visual (parte do passo 8), aguardando as ideias que o usuário fará no Canva; depois o conteúdo do Impostor |
 
 Plano de implementação: `docs/PLANO.md`.
 
@@ -172,6 +172,7 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Variedade das histórias? | Incluir casos reais, piadas e trocadilhos, sem humor negro nem piadas sobre grupos; manter as já escritas |
 | 30/12 | Nível acima do difícil? | Impossível: 20 histórias com texto maior |
 | 30/12 | Registrar prisões na Piscadinha? | Não; resolvidas na hora pelo grupo |
+| 30/12 | Visual? | Menu diferente do comum; ao escolher um jogo, o visual muda por completo. O usuário desenha as ideias no Canva |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
 
 ## 9. Questões em aberto
