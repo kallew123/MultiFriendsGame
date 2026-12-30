@@ -22,26 +22,36 @@ body {
 
 /* Cada jogo troca as cores da tela inteira. */
 .pagina {
+  position: relative;
   min-height: 100dvh;
+}
+
+/* Maior que a tela: passeia devagar sem mostrar as pontas. */
+.pagina::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: -40%;
   background: var(--fundo);
+  animation: passear 9s ease-in-out infinite alternate;
 }
 
 .tema-impostor {
-  --fundo: linear-gradient(135deg, #000 15%, #3a3a3a 50%, #000 85%) fixed;
+  --fundo: linear-gradient(135deg, #000 15%, #3a3a3a 50%, #000 85%);
   --cartao: #2b2a28;
   --destaque: #e4d9c0;
   --sobre-destaque: #14120e;
 }
 
 .tema-assassino {
-  --fundo: linear-gradient(160deg, #000 10%, #5a0000) fixed;
+  --fundo: linear-gradient(160deg, #000 10%, #5a0000);
   --cartao: #3d1414;
   --destaque: #c00000;
   --sobre-destaque: #fff;
 }
 
 .tema-historias {
-  --fundo: radial-gradient(circle at 50% 30%, #5c0a70, #1d0326 75%) fixed;
+  --fundo: radial-gradient(circle at 50% 30%, #5c0a70, #1d0326 75%);
   --cartao: #45145a;
   --destaque: #a30fbd;
   --sobre-destaque: #fff;
@@ -98,17 +108,47 @@ button {
   max-width: none;
   height: max(100dvh, 32rem);
   padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: #dfeff3;
 }
 
 /* Em telas muito altas o desenho encolhe para o nome do jogo não ser cortado. */
+.fundo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: min(100cqh, 230cqw);
+  aspect-ratio: 1414 / 2000;
+  background: url('./imagens/fundo-menu.webp') center / 100% 100%;
+  transform: translateX(-50%);
+}
+
+/* As cortinas também estão no fundo: só balançam para dentro, para a cópia parada não aparecer. */
+.cortina {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  transform-origin: top;
+  animation: balancar 5s ease-in-out infinite alternate;
+}
+
+.cortina.direita {
+  --lado: -1;
+  left: 50%;
+  animation-duration: 6s;
+}
+
 .cena {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
   height: 100cqh;
-  padding: 16cqh 0 max(1cqh, env(safe-area-inset-bottom));
-  background: #dfeff3 url('./imagens/fundo-menu.webp') top center / auto min(100cqh, 230cqw) no-repeat;
+  padding: 17cqh 0 max(1cqh, env(safe-area-inset-bottom));
 }
 
 .cena .principal {
@@ -118,7 +158,8 @@ button {
 }
 
 .arte-botao {
-  width: min(94cqw, 58cqh);
+  width: min(58cqw, 36cqh);
+  min-height: 0;
   padding: 0;
   background: none;
   transition: transform 0.1s;
@@ -128,15 +169,88 @@ button {
   transform: scale(0.95);
 }
 
-.arte-botao img {
-  display: block;
-  width: 100%;
+.arte {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4.7;
+  border-radius: 1rem;
 }
 
-.arte-titulo {
-  display: block;
-  width: min(100%, 17rem);
-  margin: 0 auto;
+.arte-impostor {
+  background: linear-gradient(120deg, #000 25%, #aaa 50%, #000 75%);
+}
+
+.arte-assassino {
+  background: linear-gradient(90deg, #000, #b00000);
+}
+
+.arte-historias {
+  background: radial-gradient(#7a0090, #9000a8 30%, #55006a);
+}
+
+h1 .arte {
+  width: 12rem;
+  margin: 2.5rem auto;
+}
+
+.peca {
+  position: absolute;
+  animation: flutuar 3s ease-in-out infinite alternate;
+}
+
+.peca:nth-child(3) {
+  animation-duration: 3.7s;
+  animation-delay: -2s;
+}
+
+.peca:nth-child(4) {
+  animation-duration: 2.4s;
+  animation-delay: -1s;
+}
+
+.som {
+  position: fixed;
+  top: max(1.5rem, env(safe-area-inset-top));
+  right: 1rem;
+  width: 3rem;
+  border-radius: 50%;
+}
+
+/* No menu fica mais alto e menor, para não cobrir o nome do jogo. */
+.palco + .som {
+  top: max(0.4rem, env(safe-area-inset-top));
+  right: 0.5rem;
+  width: 2.5rem;
+  min-height: 2.5rem;
+}
+
+@keyframes flutuar {
+  from {
+    transform: translateY(6%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-6%) rotate(3deg);
+  }
+}
+
+@keyframes balancar {
+  to {
+    transform: skewX(calc(var(--lado, 1) * -2deg));
+  }
+}
+
+@keyframes passear {
+  to {
+    transform: translate(12%, 10%) rotate(8deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+  }
 }
 
 .so-leitor {

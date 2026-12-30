@@ -175,6 +175,8 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Registrar prisões na Piscadinha? | Não; resolvidas na hora pelo grupo |
 | 30/12 | Visual? | Menu diferente do comum; ao escolher um jogo, o visual muda por completo. O usuário desenha as ideias no Canva |
 | 30/12 | Nome e menu? | MyFriendsGame; menu com o fundo e os três botões desenhados pelo usuário (`src/imagens/`). Nas telas de cada jogo, as cores do botão |
+| 30/12 | Animações e música? | Desenhos flutuando, cortinas balançando e fundo dos jogos em movimento; param se o aparelho pedir menos movimento. Música ambiente no estilo backrooms, composta no código (`src/nucleo/musica.ts`), sem arquivo de terceiros; toca em todas as telas a partir do primeiro toque, com botão para desligar |
+| 30/12 | Ambiente de cada jogo? | O usuário desenha: 1 fundo para o Impostor, 1 para o Assassino e, aos poucos, 1 para cada história. História sem fundo próprio usa o roxo |
 | 30/12 | Pesadão é dificuldade ou categoria? | Categoria, só de conteúdo sexual |
 | 30/12 | Categorias do Impostor? | 18, com muitas palavras (sugeridas pelo Claude; o usuário revisa) |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
