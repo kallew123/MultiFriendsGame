@@ -22,8 +22,8 @@ describe('Impostor: conteúdo (R10)', () => {
     }
   });
 
-  it('no Pesadão, a dica diz o que a palavra é', () => {
-    const tipo = /^(Objeto|Ação|Lugar|Parte do corpo|Pessoa|Situação|Fetiche) \(.+\)$/;
+  it('no Pesadão, a dica diz só o que a palavra é', () => {
+    const tipo = /^(Objeto|Ação|Lugar|Parte do corpo|Pessoa|Situação|Fetiche)$/;
     for (const { categoria, dica } of palavras) {
       if (categoria === CATEGORIA_ADULTA) expect(dica).toMatch(tipo);
     }
@@ -34,9 +34,11 @@ describe('Impostor: conteúdo (R10)', () => {
     expect(repetidos(pares.map((par) => [...par.palavras].sort().join(' / ')))).toEqual([]);
   });
 
-  it('toda palavra tem dica e emoji, e a dica não entrega a palavra', () => {
-    for (const { palavra, dica, emoji } of palavras) {
-      expect(dica && emoji, palavra).toBeTruthy();
+  it('toda palavra tem dica, e a dica não entrega a palavra', () => {
+    for (const { palavra, dica, emoji, categoria } of palavras) {
+      expect(dica, palavra).toBeTruthy();
+      if (categoria === CATEGORIA_ADULTA) continue; // A dica é só o tipo, sem emoji.
+      expect(emoji, palavra).toBeTruthy();
       expect(chave(palavra).includes(chave(dica)), palavra).toBe(false);
     }
   });

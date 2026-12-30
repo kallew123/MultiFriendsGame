@@ -12,6 +12,7 @@ import {
 export { CATEGORIAS, CATEGORIAS_LIVRES } from './categorias';
 
 type LinhaPalavra = readonly [palavra: string, dica: string, emoji: string, explicacao?: string];
+type LinhaPesadao = string | readonly [palavra: string, explicacao: string];
 type Grupo<T> = Partial<Record<string, readonly T[]>>;
 
 /** Lista as linhas de um grupo junto com o nome da seção de cada uma. */
@@ -28,11 +29,12 @@ const criarPalavra = (
 const palavras = (grupo: Grupo<LinhaPalavra>, dificuldade: Dificuldade) =>
   comSecao(grupo).map(({ secao, linha }) => criarPalavra(secao, dificuldade, linha));
 
-/** No Pesadão, a seção é o tipo da palavra, que entra na dica. */
-const palavrasPesadao = (grupo: Grupo<LinhaPalavra>, dificuldade: Dificuldade) =>
-  comSecao(grupo).map(({ secao, linha: [palavra, dica, ...resto] }) =>
-    criarPalavra(CATEGORIA_ADULTA, dificuldade, [palavra, `${secao} (${dica.toLowerCase()})`, ...resto]),
-  );
+/** No Pesadão, a seção é o tipo da palavra, que é a única dica. */
+const palavrasPesadao = (grupo: Grupo<LinhaPesadao>, dificuldade: Dificuldade) =>
+  comSecao(grupo).map(({ secao, linha }) => {
+    const [palavra, explicacao] = typeof linha === 'string' ? [linha] : linha;
+    return criarPalavra(CATEGORIA_ADULTA, dificuldade, [palavra, secao, '', explicacao]);
+  });
 
 const pares = (grupo: Grupo<Par['palavras']>, dificuldade: Dificuldade) =>
   comSecao(grupo).map(({ secao, linha }): Par => ({ categoria: secao, dificuldade, palavras: linha }));

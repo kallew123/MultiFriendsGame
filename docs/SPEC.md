@@ -66,7 +66,7 @@ Abre por um link, sem instalar nem criar conta.
 
 ### R5 – Pesadão (+18)
 - **Regra:** é uma categoria com qualquer coisa sexual (objeto, ação, lugar, corpo, pessoa, situação, fetiche), só em texto. Desligada até alguém confirmar o aviso de +18.
-- **Dica do impostor:** diz o que a palavra é, por exemplo "Objeto (pilha)".
+- **Dica do impostor:** diz só o que a palavra é, por exemplo "Objeto"; sem pista nem emoji.
 - **Exceções:** sem pessoas reais, menores de idade ou ofensas a grupos.
 
 ### R6 – Assassino: regras comuns
