@@ -351,12 +351,12 @@ export const HISTORIAS: readonly Historia[] = [
     [
       'O quarto 12',
       'Todo dia 3 de maio, um homem se hospeda na mesma pousada, sempre no quarto 12. Pede jantar para dois, conversa a noite inteira e, de manhã, deixa a cama arrumada e uma carta debaixo do travesseiro. No décimo ano, havia uma carta esperando por ele. Ele leu, chorou, sorriu e nunca mais voltou.',
-      'Ele é viúvo, e ali foi a lua de mel. Conversava com a esposa e deixava cartas para ela. Antes de morrer, ela tinha entregado uma carta à dona da pousada, para o décimo ano: “Se você ainda vem aqui, já chega. Vá viver”.',
+      'Ele e a ex-mulher combinaram: quem se arrependesse da separação esperaria o outro ali, naquele dia. Ele esperava no 12, ensaiando o pedido de desculpas. Ela esperava no 21, porque anotou o número ao contrário. A camareira arrumava os dois quartos, cansou daquilo e escreveu a carta.',
     ],
     [
       'Uma volta de táxi',
       'Toda sexta à noite, uma senhora pega o mesmo táxi, dá uma volta de uma hora e desce exatamente onde entrou. Não conversa, não olha pela janela e paga o dobro. Um dia, o taxista trocou o rádio velho do carro por um novo. Ela entrou, ficou um minuto, desceu e nunca mais apareceu.',
-      'O carro tinha sido do filho dela, que morreu. No rádio velho ficou presa uma fita com ele cantando, e o taxista a deixava tocar sem saber quem era. Com o rádio novo, a voz sumiu.',
+      'O rádio velho estava quebrado e só pegava uma estação, justo a da radionovela que ela não perdia por nada. Ela pagava o dobro para o taxista ficar quieto. No rádio novo, estava passando futebol.',
     ],
     [
       'As duas pontes',
@@ -381,17 +381,17 @@ export const HISTORIAS: readonly Historia[] = [
     [
       'Guarda-chuva no sol',
       'Fazia dois anos que não chovia, e mesmo assim um homem andava todo dia pela cidade com um guarda-chuva branco aberto. Todos riam. No dia em que a chuva finalmente veio, ele deixou o guarda-chuva em casa e ficou olhando pela janela. Ninguém mais riu, e naquela semana o prefeito foi preso.',
-      'Ele recolhia no tecido branco o pó venenoso que caía da fábrica do prefeito e o mandava para análise. Quando choveu, a água caiu preta, e a cidade inteira viu que ele estava certo.',
+      'O prefeito jurava ao governo que lá chovia sem parar, para receber verba contra enchente. O homem era pago para aparecer de guarda-chuva nas fotos. Quando choveu de verdade, ele tirou folga, e a cidade alagou em dez minutos: não havia um bueiro sequer.',
     ],
     [
       'O piano da praça',
       'Um piano apareceu de presente em uma praça cheia. Dezenas de pessoas tocaram, e todas elogiaram o som. Uma menina surda chegou perto, esperou a música acabar, encostou a mão na madeira e puxou o pai pela manga. Dez minutos depois, não havia mais ninguém na praça.',
-      'Ela sentia a música pela vibração. Quando a música parou, a madeira continuou vibrando, em um ritmo certinho. Havia uma bomba-relógio lá dentro.',
+      'Ela sentia a música pela vibração. Quando a música parou, a madeira continuou zumbindo. Havia um enxame de abelhas morando lá dentro, e um dia inteiro de música tinha acabado com a paciência delas.',
     ],
     [
       'Casa sem espelhos',
       'Um homem mandou construir uma casa sem espelhos, sem calendários e sem televisão. Só recebe visitas que aceitam seguir uma lista de assuntos proibidos. A esposa mora lá, é livre para sair e vive feliz. Um dia, uma visita elogiou os cabelos brancos dela. O marido teve que explicar tudo outra vez.',
-      'Um acidente tirou dela a memória dos últimos quarenta anos, e ela não guarda lembranças novas. Todo dia acorda achando que tem vinte e cinco. Descobrir a verdade é sempre como ouvi-la pela primeira vez.',
+      'Ela não tem doença nenhuma. Só decidiu que ia fazer 39 anos para sempre. O marido fez as contas e viu que construir a casa saía mais barato do que discutir. O que ele explicou outra vez, para a visita, foi a lista.',
     ],
     [
       'As cartas do morro',
@@ -401,7 +401,7 @@ export const HISTORIAS: readonly Historia[] = [
     [
       'Treze badaladas',
       'Ao meio-dia, o sino da igreja sempre toca doze vezes. Em uma terça-feira de sol, tocou treze. Os turistas riram do sineiro distraído e continuaram almoçando. Os moradores largaram os pratos, pegaram as crianças no colo e correram para o morro. O sineiro não tinha errado a conta.',
-      'A vila fica abaixo de uma represa. Do alto da torre, o sineiro viu a barragem rachar. Treze badaladas era o sinal combinado havia gerações, e só os moradores conheciam.',
+      'Naquela vila, a internet só pega no alto do morro, e vive caindo. Treze badaladas é o aviso do sineiro: o sinal voltou.',
     ],
     [
       'O retrato',
@@ -426,12 +426,12 @@ export const HISTORIAS: readonly Historia[] = [
     [
       'Mesa reservada',
       'Em um restaurante sempre lotado, a mesa da janela fica posta e vazia. O dono já recusou muito dinheiro por ela. Em uma noite de chuva, um rapaz encharcado entrou e sentou ali, sem pedir licença. O dono largou a bandeja, não cobrou a conta de ninguém e fechou a casa mais cedo.',
-      'O filho do dono tinha brigado com ele e sumido doze anos antes. Aquele era o lugar onde o menino fazia a lição de casa. O rapaz encharcado era o filho, voltando.',
+      'O teto em cima daquela mesa estava podre, e cada chuva piorava. O dono dizia que era reservada para não espantar os clientes nem pagar o conserto. Com alguém sentado ali e a água caindo, ele achou melhor tirar todo mundo antes que o teto descesse.',
     ],
     [
       'O melhor papel',
       'Ela decorou tudo sobre a personagem: o nome, a infância, o jeito de rir, o medo de cachorro. Interpretou por três anos, todos os dias, sem palco, sem diretor e sem poder errar uma única fala. Na última apresentação, seis homens saíram algemados, e ela pôde voltar a gostar de cachorro.',
-      'Ela é policial e estava infiltrada em uma quadrilha. A personagem era a identidade falsa. O medo de cachorro era a desculpa para nunca entrar no canil, onde os cães farejadores roubados a reconheceriam.',
+      'Ela é policial e estava infiltrada em uma quadrilha. O medo de cachorro era desculpa para fugir dos farejadores: o cão da delegacia a adorava e, em uma batida, quase estragou tudo correndo para lamber o rosto dela.',
     ],
     [
       'A cidade que não existe',
@@ -446,7 +446,7 @@ export const HISTORIAS: readonly Historia[] = [
     [
       'A mesma montanha',
       'Durante seis anos, uma mulher tirou a mesma foto, da mesma janela, da mesma montanha, sempre às sete da manhã. Os amigos diziam que eram todas iguais. Uma noite, ela pôs a primeira e a última lado a lado, ficou branca e pegou o telefone. Antes do amanhecer, quatro mil pessoas tinham saído de casa.',
-      'Comparando as fotos, ela viu que uma fileira de árvores tinha descido vários metros. A encosta estava deslizando devagar, bem acima da cidade. A montanha caiu dois dias depois, sobre ruas vazias.',
+      'Os amigos tinham razão: eram iguais demais. Em seis anos, nenhuma árvore cresceu, e a mesma nuvem continuava no mesmo lugar. A montanha era um cenário gigante, esquecido ali depois de um filme. As quatro mil pessoas saíram da cama para ir ver.',
     ],
   ]),
 ];

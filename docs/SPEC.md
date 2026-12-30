@@ -107,7 +107,7 @@ Abre por um link, sem instalar nem criar conta.
 - **Solução:** escondida; o botão "Ver solução" mostra e esconde.
 - **Limites:** nenhum; não usa o cadastro de jogadores.
 - **Estilo:** cena curta que parece absurda, mas faz todo sentido quando se descobre um detalhe escondido.
-- **Dificuldade:** fácil, médio, difícil ou impossível, conforme o quanto a solução é fora da caixa. As impossíveis têm texto mais longo. Aparece em cada história e serve de filtro.
+- **Dificuldade:** fácil, médio, difícil ou impossível, conforme o quanto a solução é fora da caixa. As impossíveis têm texto mais longo e, de preferência, solução engraçada ou inesperada, não trágica. Aparece em cada história e serve de filtro.
 - **Tom:** leves, sombrias, engraçadas, trocadilhos, óbvias e inesperadas, misturadas, sem aviso e sem filtro.
 - **Casos reais:** fatos conferidos em fontes; a solução começa com "Caso real".
 
