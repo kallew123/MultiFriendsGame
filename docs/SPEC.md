@@ -5,7 +5,7 @@
 | Versão do SPEC | 2.1 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação, passo 8 de 8: visual, músicas, sons e transições prontos e aprovados pelo usuário (falta ouvir os pássaros gravados e os sons variados). **Próximo: uso sem internet (CA04)** com `vite-plugin-pwa`, já instalado e não configurado; incluir `.webp` e `.mp3` no que fica guardado. Depois: etapas 4 a 6. Em paralelo, o usuário desenha o fundo da lista de histórias e, aos poucos, o de cada história, e revisa palavras e pares jogando. Falta testar em celular real |
+| Etapa atual | Etapa 3 – Implementação, passo 8 de 8: visual, músicas, sons, transições e uso sem internet (CA04, verificado no Chrome do computador com o servidor desligado) prontos. **Próximo: etapa 4 (testes)**; depois, 5 e 6. Falta o usuário ouvir os pássaros gravados e os sons variados. Em paralelo, o usuário desenha o fundo da lista de histórias e, aos poucos, o de cada história, e revisa palavras e pares jogando. Falta testar em celular real (exige publicar) |
 
 Plano de implementação: `docs/PLANO.md`.
 
@@ -124,6 +124,7 @@ Abre por um link, sem instalar nem criar conta.
 ## 6. Restrições técnicas
 - **Onde roda:** navegador de celular (Android e iPhone).
 - **Hospedagem:** GitHub Pages. Login do GitHub neste computador ainda não feito (verificado em 29/12); necessário só para publicar.
+- **Sem internet:** o app inteiro (cerca de 1 MB) fica guardado na 1ª abertura. Versão nova só entra ao fechar e reabrir, para não apagar a partida em andamento.
 - **Segurança:** sem credenciais. Código e soluções ficam públicos (aceito pelo usuário).
 
 ## 7. Critérios de aceite
