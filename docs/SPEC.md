@@ -2,7 +2,7 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.0 |
+| Versão do SPEC | 1.1 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
 | Etapa atual | Etapa 3 – Implementação, passo 1 de 8 concluído. Próximo: passo 2 |
@@ -40,7 +40,7 @@ Abre por um link, sem instalar nem criar conta.
 |---|---|
 | Papel ou palavra secreta | Tela, uma pessoa por vez |
 | Texto da rodada e resultado | Tela |
-| Jogadores, opções e conteúdo já usado | Memória do navegador, só naquele celular |
+| Jogadores, opções e palavras já usadas | Só enquanto o app está aberto; nada é salvo |
 
 ## 5. Regras de negócio
 
@@ -49,13 +49,13 @@ Abre por um link, sem instalar nem criar conta.
 - **Exceções:** se o app sair de foco, o segredo é escondido.
 
 ### R2 – Jogadores
-- **Regra:** a lista fica salva e vale para todos os jogos.
+- **Regra:** a lista vale para todos os jogos enquanto o app está aberto. Fechar ou recarregar apaga.
 - **Exceções:** nome vazio ou repetido é recusado (ignora maiúsculas e espaços nas pontas).
 
 ### R3 – Impostor: regras comuns
 - **Regra:** o grupo dá dicas em voz alta e aponta o impostor. O celular só revela a resposta no final.
 - **Limites:** mínimo de 3 jogadores. Impostores configuráveis (padrão 1), sempre menos da metade do grupo.
-- **Conteúdo:** palavra não se repete até a seleção acabar; depois reinicia.
+- **Conteúdo:** com o app aberto, palavra não se repete até a seleção acabar; depois reinicia.
 - **Categorias:** Famosos, Comidas, Games, Objetos, Ações e outras. Dá para escolher várias.
 - **Dificuldades:** Normal (palavras comuns), Difícil, Pesadão (R5).
 
@@ -103,10 +103,10 @@ Abre por um link, sem instalar nem criar conta.
 - **Opções:** nº de cada papel, tempo de discussão, tipo de votação, revelar papel de quem sai (padrão: sim).
 
 ### R9 – Histórias de mistério
-- **Regra:** o narrador lê o enigma e só ele vê a solução (segurando o botão). Os outros perguntam; respostas: "sim", "não", "irrelevante".
-- **Limites:** mínimo de 2 pessoas; não exige cadastro.
+- **Regra:** o app só mostra o enigma e a solução. O grupo combina as próprias regras.
+- **Solução:** escondida até alguém tocar em "Ver solução".
+- **Limites:** nenhum; não usa o cadastro de jogadores.
 - **Tons:** leve, sombria, engraçada, fora da caixa, óbvia. Dá para filtrar por tom.
-- **Exceções:** histórias já jogadas ficam marcadas, mas podem ser repetidas.
 
 ### R10 – Conteúdo
 - **Regra:** textos próprios; não copiar cartas nem marcas de jogos existentes. O usuário revisa.
@@ -122,7 +122,7 @@ Abre por um link, sem instalar nem criar conta.
 |---|---|---|
 | CA01 | Cadastrar "Ana" e depois " ana " | O segundo é recusado |
 | CA02 | Segurar e soltar o botão do segredo | Aparece ao segurar, some ao soltar |
-| CA03 | Fechar e reabrir o app | Jogadores e opções continuam salvos |
+| CA03 | Cadastrar jogadores e trocar de jogo sem fechar o app | Os jogadores continuam na lista |
 | CA04 | Celular sem internet, após a 1ª abertura | Todos os jogos funcionam |
 | CA05 | Impostor Categoria, 5 jogadores, 1 impostor | 4 veem a mesma palavra; 1 vê que é o impostor |
 | CA06 | Categoria e dica desligadas | O impostor não vê nenhuma pista |
@@ -158,6 +158,8 @@ Abre por um link, sem instalar nem criar conta.
 | 29/12 | Revelar papel? | Opção da partida, ligada por padrão |
 | 29/12 | Conteúdo? | Claude escreve, em tons variados; o usuário revisa |
 | 30/12 | Piscadinha sem xerife e sem votação? | Combinação bloqueada |
+| 30/12 | Salvar dados? | Não; só durante o uso, para não repetir palavras |
+| 30/12 | Regras das histórias? | O app mostra só enigma e solução; o grupo escolhe as regras |
 
 ## 9. Questões em aberto
 - Nome definitivo do jogo.

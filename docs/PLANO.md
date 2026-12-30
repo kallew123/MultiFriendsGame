@@ -10,12 +10,11 @@ Status: aprovado em 30/12/2026 (Portão 2). Regras e critérios (CA) em `docs/SP
 | Montagem | Vite + `@preact/preset-vite` | Gera arquivos estáticos, como o GitHub Pages exige |
 | Sem internet | `vite-plugin-pwa` | Guarda o app no celular após a 1ª abertura (CA04) |
 | Testes | Vitest, `@testing-library/preact`, `jsdom` | Testam regras e telas sem celular |
-| Dados salvos | `localStorage` | Já existe no navegador; volume pequeno |
 
 ## Estrutura
 ```
 src/
-  nucleo/       sorteio, jogadores, armazenamento, cronômetro
+  nucleo/       sorteio, jogadores, cronômetro
   componentes/  botão de segurar, passagem do celular, opções
   jogos/
     impostor/   regras.ts, telas, conteúdo
@@ -32,7 +31,7 @@ tests/          um arquivo por jogo, com o ID do CA no nome do teste
 | Nº | Entrega | Verificação |
 |---|---|---|
 | 1 | Git, projeto montado, menu com os 3 jogos | Abre no navegador; teste de exemplo passa |
-| 2 | Jogadores, dados salvos, botão de segurar | CA01, CA02, CA03 |
+| 2 | Jogadores, botão de segurar, passagem do celular | CA01, CA02, CA03 |
 | 3 | Impostor, 2 modos, com poucas palavras | CA05 a CA10 |
 | 4 | Assassino: regras comuns e Piscadinha | CA11 a CA17, CA25 |
 | 5 | Assassino: Cidade dorme | CA16 a CA23 |
@@ -42,7 +41,7 @@ tests/          um arquivo por jogo, com o ID do CA no nome do teste
 
 ## Como cada CA será testado
 - **Regras (CA01, CA05 a CA25):** teste automático direto em `regras.ts`.
-- **Tela e dados salvos (CA02, CA03):** teste automático com navegador simulado.
+- **Telas (CA02, CA03):** teste automático com navegador simulado.
 - **Sem internet (CA04):** manual, no Chrome deste computador; no celular, só depois de publicar (o recurso exige HTTPS).
 
 ## Riscos
