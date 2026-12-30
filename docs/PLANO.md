@@ -33,7 +33,7 @@ tests/          um arquivo por jogo, com o ID do CA no nome do teste
 | 1 | Git, projeto montado, menu com os 3 jogos | Abre no navegador; teste de exemplo passa |
 | 2 | Jogadores, botão de segurar, passagem do celular | CA01, CA02, CA03 |
 | 3 | Impostor, 2 modos, com poucas palavras | CA05 a CA10 |
-| 4 | Assassino: regras comuns e Piscadinha | CA11 a CA17, CA25 |
+| 4 | Assassino: regras comuns e Piscadinha | CA11, CA12, CA14 a CA17, CA25 |
 | 5 | Assassino: Cidade dorme | CA16 a CA23 |
 | 6 | Histórias, com poucas histórias | CA24 |
 | 7 | Conteúdo completo (R10) | Teste de quantidade e repetição; revisão do usuário |

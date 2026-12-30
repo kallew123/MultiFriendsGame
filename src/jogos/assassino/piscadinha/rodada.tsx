@@ -5,12 +5,10 @@ import { TextoEvento } from './evento';
 import {
   acabarTempoDeJogo,
   ativos,
-  declararVitoriaDoAssassino,
+  encerrar,
   type Partida,
   podeUsarEmergencia,
-  prender,
   usarEmergencia,
-  validarPrisao,
   votar,
 } from './regras';
 
@@ -19,15 +17,14 @@ interface Props {
   aoMudar: (partida: Partida) => void;
 }
 
-/** Tempo de jogo e votação. O tempo para enquanto o grupo registra algo. */
+/** Tempo de jogo e votação. O tempo para enquanto o grupo decide se a partida acabou. */
 export function Rodada({ partida, aoMudar }: Props) {
-  const [painel, setPainel] = useState<'prisao' | 'vitoria' | null>(null);
+  const [encerrando, setEncerrando] = useState(false);
   const { config, fase, rodada, ultimoEvento } = partida;
   const emJogo = fase === 'jogo';
-  const fechar = () => setPainel(null);
 
   function mudar(nova: Partida) {
-    fechar();
+    setEncerrando(false);
     aoMudar(nova);
   }
 
@@ -38,34 +35,25 @@ export function Rodada({ partida, aoMudar }: Props) {
       <Cronometro
         key={`${fase}-${rodada}`}
         segundos={60 * (emJogo ? config.minutosDeJogo : config.minutosDeVotacao)}
-        pausado={painel !== null}
+        pausado={encerrando}
         aoAcabar={emJogo ? () => aoMudar(acabarTempoDeJogo(partida)) : undefined}
       />
-      {painel === 'prisao' && <Prisao partida={partida} aoMudar={mudar} aoCancelar={fechar} />}
-      {painel === 'vitoria' && (
+      {encerrando ? (
         <>
-          <p>Sobrou no máximo 1 inocente vivo? Isso encerra a partida.</p>
-          <button
-            type="button"
-            class="principal"
-            onClick={() => mudar(declararVitoriaDoAssassino(partida))}
-          >
-            Sim, encerrar
+          <p>Quem venceu? O povo, se todos os assassinos saíram. O assassino, se sobrou no máximo 1 inocente.</p>
+          <button type="button" class="principal" onClick={() => mudar(encerrar(partida, 'povo'))}>
+            O povo
           </button>
-          <button type="button" onClick={fechar}>
+          <button type="button" class="principal" onClick={() => mudar(encerrar(partida, 'assassino'))}>
+            O assassino
+          </button>
+          <button type="button" onClick={() => setEncerrando(false)}>
             Cancelar
           </button>
         </>
-      )}
-      {painel === null && (
+      ) : (
         <>
-          {emJogo ? (
-            <button type="button" class="principal" onClick={() => setPainel('prisao')}>
-              Registrar prisão
-            </button>
-          ) : (
-            <Votacao partida={partida} aoMudar={mudar} />
-          )}
+          {!emJogo && <Votacao partida={partida} aoMudar={mudar} />}
           {emJogo && config.votacao && config.emergencia && (
             <button
               type="button"
@@ -75,8 +63,8 @@ export function Rodada({ partida, aoMudar }: Props) {
               Emergência: votar agora
             </button>
           )}
-          <button type="button" onClick={() => setPainel('vitoria')}>
-            Assassino venceu
+          <button type="button" onClick={() => setEncerrando(true)}>
+            A partida acabou
           </button>
         </>
       )}
@@ -85,38 +73,6 @@ export function Rodada({ partida, aoMudar }: Props) {
 }
 
 const comoOpcoes = (nomes: readonly string[]) => nomes.map((nome) => ({ valor: nome, nome }));
-
-function Prisao({ partida, aoMudar, aoCancelar }: Props & { aoCancelar: () => void }) {
-  const [autor, setAutor] = useState<string | null>(null);
-  const [alvo, setAlvo] = useState<string | null>(null);
-  const [erro, setErro] = useState<string | null>(null);
-  const opcoes = comoOpcoes(ativos(partida));
-
-  function confirmar() {
-    if (!autor || !alvo) return;
-    const motivo = validarPrisao(partida, autor, alvo);
-    if (motivo) setErro(motivo);
-    else aoMudar(prender(partida, autor, alvo));
-  }
-
-  return (
-    <>
-      <Fichas titulo="Quem prendeu?" opcoes={opcoes} selecionadas={autor ? [autor] : []} aoTocar={setAutor} />
-      <Fichas titulo="Quem foi preso?" opcoes={opcoes} selecionadas={alvo ? [alvo] : []} aoTocar={setAlvo} />
-      {erro && (
-        <p class="erro" role="alert">
-          {erro}
-        </p>
-      )}
-      <button type="button" class="principal" disabled={!autor || !alvo} onClick={confirmar}>
-        Confirmar prisão
-      </button>
-      <button type="button" onClick={aoCancelar}>
-        Cancelar
-      </button>
-    </>
-  );
-}
 
 function Votacao({ partida, aoMudar }: Props) {
   const [votado, setVotado] = useState<string | null>(null);

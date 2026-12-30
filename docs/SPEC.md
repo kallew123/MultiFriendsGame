@@ -2,7 +2,7 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.7 |
+| Versão do SPEC | 1.8 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
 | Etapa atual | Etapa 3 – Implementação: passos 1, 2, 3, 4 e 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: passo 5 (Cidade dorme), após o usuário testar a Piscadinha |
@@ -79,16 +79,15 @@ Abre por um link, sem instalar nem criar conta.
 ### R7 – Piscadinha
 - **Papéis:** assassino, xerife, cidadão. O celular entrega os papéis e fica no centro com o cronômetro.
 - **Morte:** o assassino pisca; a vítima abaixa a cabeça. O app não registra essas mortes.
-- **Prisão:** o xerife não pisca. Fala "Preso em nome da lei!" e o grupo registra no app quem prendeu e quem foi preso.
+- **Prisão:** o xerife não pisca. Fala "Preso em nome da lei!" e o grupo resolve na hora. O app não registra prisões.
 - **Ciclo:** tempo de jogo → votação (outro tempo) → sem encerramento, volta ao tempo de jogo com os mesmos papéis.
 - **Votação:** presencial; o grupo marca no app quem foi votado.
-- **Vitória do assassino:** resta no máximo 1 não assassino vivo; o grupo toca em "Assassino venceu".
+- **Fim da partida:** o grupo toca em "A partida acabou" e escolhe quem venceu (assassino: resta no máximo 1 não assassino vivo). O cronômetro pausa nessa escolha.
 - **Opções:** tempo de jogo, tempo de votação, nº de assassinos, nº de xerifes, votação (sim/não), botão de emergência (sim/não).
 - **Emergência:** adianta a votação, 1 vez por partida.
 - **Exceções:** sem votação, o tempo de jogo recomeça e a emergência fica indisponível.
-- **Registro da prisão:** só vale se quem prendeu for xerife; só durante o tempo de jogo; o cronômetro pausa enquanto o grupo registra.
 - **Fim da votação:** quando o tempo acaba, o app espera o grupo marcar o votado ou "Empate" antes de recomeçar.
-- **Vitória automática do assassino:** se as saídas registradas já deixam no máximo 1 não assassino.
+- **Vitória automática:** só pelas votações registradas (todos os assassinos votados, ou no máximo 1 não assassino restante).
 - **Configuração inválida:** 0 xerifes com votação desligada (o povo não teria como vencer).
 
 ### R8 – Cidade dorme
@@ -137,8 +136,7 @@ Abre por um link, sem instalar nem criar conta.
 | CA09 | Pesadão sem confirmar o aviso | Nenhuma palavra Pesadão é sorteada |
 | CA10 | Seleção com 20 palavras, 20 rodadas | Nenhuma palavra repetida |
 | CA11 | 6 jogadores com 3 assassinos | Configuração recusada |
-| CA12 | Piscadinha: xerife prende o único assassino | Povo vence |
-| CA13 | Piscadinha: xerife prende um cidadão | Xerife e cidadão saem; o jogo continua |
+| CA12 | Piscadinha: "A partida acabou" e escolher "O povo" ou "O assassino" | Mostra o vencedor e todos os papéis |
 | CA14 | Piscadinha: os dois tempos acabam sem encerramento | O tempo de jogo recomeça, com os mesmos papéis |
 | CA15 | Piscadinha: segunda emergência na partida | Indisponível |
 | CA16 | Voto em inocente, opção "assassino vence" | A partida acaba com vitória do assassino |
@@ -170,6 +168,7 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Classificação das histórias? | Por dificuldade (fora da caixa), não por tom |
 | 30/12 | Variedade das histórias? | Incluir casos reais, piadas e trocadilhos, sem humor negro nem piadas sobre grupos; manter as já escritas |
 | 30/12 | Nível acima do difícil? | Impossível: 20 histórias com texto maior |
+| 30/12 | Registrar prisões na Piscadinha? | Não; resolvidas na hora pelo grupo |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
 
 ## 9. Questões em aberto

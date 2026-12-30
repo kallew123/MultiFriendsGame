@@ -6,14 +6,12 @@ import {
   ativos,
   type Config,
   criarPartida,
-  declararVitoriaDoAssassino,
+  encerrar,
   type Papel,
   type Partida,
   podeUsarEmergencia,
-  prender,
   usarEmergencia,
   validar,
-  validarPrisao,
   votar,
 } from '../src/jogos/assassino/piscadinha/regras';
 
@@ -47,39 +45,6 @@ describe('Piscadinha: regras', () => {
     expect(validar({ ...CONFIG, assassinos: 2 }, 6)).toBeNull();
     expect(validar(CONFIG, 3)).not.toBeNull();
     expect(validar({ ...CONFIG, xerifes: 3 }, 4)).not.toBeNull();
-  });
-
-  it('CA12: xerife prende o único assassino e o povo vence', () => {
-    const partida = criar();
-    const fim = prender(partida, um(partida, 'xerife'), um(partida, 'assassino'));
-    expect(fim.vencedor).toBe('povo');
-  });
-
-  it('com 2 assassinos, prender um não encerra e o xerife continua', () => {
-    const partida = criar({ assassinos: 2 });
-    const nova = prender(partida, um(partida, 'xerife'), um(partida, 'assassino'));
-    expect(nova.vencedor).toBeNull();
-    expect(ativos(nova)).toHaveLength(5);
-  });
-
-  it('CA13: xerife prende um cidadão, os dois saem e o jogo continua', () => {
-    const partida = criar();
-    const [xerife, cidadao] = [um(partida, 'xerife'), um(partida, 'cidadao')];
-    const nova = prender(partida, xerife, cidadao);
-    expect(nova.fora).toEqual(new Set([xerife, cidadao]));
-    expect(nova).toMatchObject({ vencedor: null, fase: 'jogo', rodada: 1 });
-  });
-
-  it('prisão errada que deixa só 1 inocente dá vitória ao assassino', () => {
-    const partida = criar({}, JOGADORES.slice(0, 4));
-    expect(prender(partida, um(partida, 'xerife'), um(partida, 'cidadao')).vencedor).toBe('assassino');
-  });
-
-  it('só xerife prende, e não a si mesmo', () => {
-    const partida = criar();
-    const xerife = um(partida, 'xerife');
-    expect(validarPrisao(partida, um(partida, 'cidadao'), xerife)).not.toBeNull();
-    expect(validarPrisao(partida, xerife, xerife)).not.toBeNull();
   });
 
   it('CA14: sem encerramento, o tempo de jogo recomeça com os mesmos papéis', () => {
@@ -125,8 +90,42 @@ describe('Piscadinha: regras', () => {
     expect(acabarTempoDeJogo(partida)).toMatchObject({ fase: 'jogo', rodada: 2 });
   });
 
-  it('o grupo pode declarar a vitória do assassino', () => {
-    expect(declararVitoriaDoAssassino(criar()).vencedor).toBe('assassino');
+  it('CA12: o grupo declara quem venceu', () => {
+    expect(encerrar(criar(), 'povo').vencedor).toBe('povo');
+    expect(encerrar(criar(), 'assassino').vencedor).toBe('assassino');
+  });
+
+  it('voto que deixa só 1 inocente dá vitória ao assassino', () => {
+    let partida = criar({}, JOGADORES.slice(0, 4));
+    for (const nome of [um(partida, 'xerife'), um(partida, 'cidadao')]) {
+      partida = votar(acabarTempoDeJogo(partida), nome);
+    }
+    expect(partida.vencedor).toBe('assassino');
+  });
+
+  it('com 2 assassinos, votar em um não encerra', () => {
+    const votacao = acabarTempoDeJogo(criar({ assassinos: 2 }));
+    expect(votar(votacao, um(votacao, 'assassino')).vencedor).toBeNull();
+  });
+
+  it('o sorteio é equilibrado e não depende da partida anterior', () => {
+    const PARTIDAS = 20_000;
+    const vezes = new Map(JOGADORES.map((nome) => [nome, { assassino: 0, xerife: 0, cidadao: 0 }]));
+    let xerifeRepetido = 0;
+    let anterior = '';
+    for (let i = 0; i < PARTIDAS; i++) {
+      const partida = criar();
+      for (const [nome, papel] of partida.papeis) vezes.get(nome)![papel]++;
+      const xerife = um(partida, 'xerife');
+      if (xerife === anterior) xerifeRepetido++;
+      anterior = xerife;
+    }
+    // Esperado: 1/6 para cada um. A margem de 0,02 passa de 7 desvios padrão.
+    for (const { assassino, xerife } of vezes.values()) {
+      expect(Math.abs(assassino / PARTIDAS - 1 / 6)).toBeLessThan(0.02);
+      expect(Math.abs(xerife / PARTIDAS - 1 / 6)).toBeLessThan(0.02);
+    }
+    expect(Math.abs(xerifeRepetido / PARTIDAS - 1 / 6)).toBeLessThan(0.02);
   });
 });
 
@@ -142,25 +141,18 @@ describe('Piscadinha: telas', () => {
   const clicar = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
   const passarTempo = (segundos: number) => act(() => void vi.advanceTimersByTime(segundos * 1000));
   const tempo = () => screen.getByRole('timer').textContent;
-  const escolher = (grupo: string, nome: string) => {
-    const fichas = screen.getByRole('group', { name: grupo });
-    fireEvent.click([...fichas.querySelectorAll('button')].find((b) => b.textContent === nome)!);
-  };
-
-  /** Abre a partida, passa o celular por todos e devolve o papel de cada um. */
+  /** Abre a partida, passa o celular por todos e inicia o tempo. */
   function iniciar() {
     render(<Assassino jogadores={JOGADORES} />);
     clicar('Começar');
-    const papeis = new Map<string, string>();
-    for (const nome of JOGADORES) {
+    for (const _ of JOGADORES) {
       const ver = screen.getByRole('button', { name: 'Segure para ver' });
       fireEvent.pointerDown(ver);
-      papeis.set(nome, screen.getByText(/^Você é/).textContent!);
+      expect(screen.getByText(/^Você é/)).toBeTruthy();
       fireEvent.pointerUp(ver);
       clicar('Pronto');
     }
     clicar('Iniciar o tempo');
-    return (texto: RegExp) => [...papeis].find(([, papel]) => texto.test(papel))![0];
   }
 
   it('o tempo acaba, abre a votação e o empate volta ao jogo', () => {
@@ -178,25 +170,10 @@ describe('Piscadinha: telas', () => {
     expect(tempo()).toBe('3:00');
   });
 
-  it('registrar prisão pausa o tempo; prender o assassino encerra', () => {
-    const quem = iniciar();
-    passarTempo(60);
-    clicar('Registrar prisão');
-    passarTempo(600);
-    expect(tempo()).toBe('2:00');
-    escolher('Quem prendeu?', quem(/cidadão/));
-    escolher('Quem foi preso?', quem(/assassino/));
-    clicar('Confirmar prisão');
-    expect(screen.getByRole('alert').textContent).toMatch(/não é xerife/);
-    escolher('Quem prendeu?', quem(/xerife/));
-    clicar('Confirmar prisão');
-    expect(screen.getByRole('heading', { name: 'O povo venceu!' })).toBeTruthy();
-  });
-
-  it('cancelar a prisão retoma o tempo de onde parou', () => {
+  it('decidir se acabou pausa o tempo; cancelar retoma de onde parou', () => {
     iniciar();
     passarTempo(60);
-    clicar('Registrar prisão');
+    clicar('A partida acabou');
     passarTempo(30);
     clicar('Cancelar');
     passarTempo(60);
@@ -211,11 +188,11 @@ describe('Piscadinha: telas', () => {
     expect(botao.disabled).toBe(true);
   });
 
-  it('declarar a vitória do assassino pede confirmação', () => {
+  it('encerrar a partida mostra o vencedor e os papéis', () => {
     iniciar();
-    clicar('Assassino venceu');
-    expect(screen.queryByText('O assassino venceu!')).toBeNull();
-    clicar('Sim, encerrar');
-    expect(screen.getByText('O assassino venceu!')).toBeTruthy();
+    clicar('A partida acabou');
+    clicar('O povo');
+    expect(screen.getByText('O povo venceu!')).toBeTruthy();
+    expect(screen.getAllByText('Xerife')).toHaveLength(1);
   });
 });
