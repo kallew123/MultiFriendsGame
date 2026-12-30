@@ -108,11 +108,6 @@ export const HISTORIAS: readonly Historia[] = [
       'Estavam na cabeça dela. A família estava ocupada filmando.',
     ],
     [
-      'Cliente perfeito',
-      'O cliente preferido do barbeiro não reclama, não puxa assunto e nem se mexe. Também nunca volta.',
-      'O barbeiro trabalha em uma funerária.',
-    ],
-    [
       'Casou com outra',
       'Sônia viu o homem que mais amava se casar com outra. Chorou, aplaudiu e ainda pagou a festa.',
       'Era o casamento do filho dela.',
@@ -121,11 +116,6 @@ export const HISTORIAS: readonly Historia[] = [
       'Elevador parado',
       'O elevador parou entre dois andares. Cinco pessoas prenderam a respiração. A sexta fingiu que olhava o celular.',
       'A sexta soltou um pum.',
-    ],
-    [
-      'Sorriso no caixão',
-      'Abriram o caixão, e seu Osvaldo, lá dentro, sorriu e disse: “Gostei. Vou levar”.',
-      'Ele estava na funerária escolhendo o próprio caixão, e fez questão de experimentar.',
     ],
   ]),
   ...historias('medio', [
@@ -215,19 +205,9 @@ export const HISTORIAS: readonly Historia[] = [
       'Caso real. Wojtek era um urso adotado por soldados poloneses na Segunda Guerra. Ele foi alistado de verdade, para poder embarcar com a tropa.',
     ],
     [
-      'A herança',
-      'O velho avisou: a herança iria para quem mais chorasse no enterro dele. Quem ganhou chorou mais ainda no dia seguinte.',
-      'A herança eram só dívidas.',
-    ],
-    [
       'A assistente do mágico',
       'Na sexta, o mágico serrou a assistente ao meio. Na segunda, contratou outra.',
       'O truque deu certo. É que ela ganhou na loteria no fim de semana e pediu demissão.',
-    ],
-    [
-      'Tempero da vovó',
-      'A família passou um mês elogiando o tempero novo da avó. Quando descobriram o que era, mandaram rezar uma missa.',
-      'A avó, que enxerga mal, pegou o pote errado na prateleira. Eram as cinzas do avô.',
     ],
     [
       'Noventa quilos',
@@ -235,19 +215,9 @@ export const HISTORIAS: readonly Historia[] = [
       'Ela assinou o divórcio. O marido pesava noventa quilos.',
     ],
     [
-      'Nenhuma reclamação',
-      'Em vinte anos dobrando paraquedas, Nestor nunca ouviu uma reclamação. Mesmo assim, a polícia fechou a escola dele.',
-      'Quem recebia um paraquedas com defeito não voltava para reclamar.',
-    ],
-    [
       'Ladrão de bom coração',
       'O ladrão arrombou a casa de Túlio, olhou cada cômodo e foi embora. Túlio acordou cinquenta reais mais rico.',
       'A casa estava tão vazia que o ladrão ficou com pena e deixou uma nota na mesa.',
-    ],
-    [
-      'Música no enterro',
-      'No meio do enterro, começou a tocar uma música dentro do caixão. A viúva olhou para o próprio celular e caiu na risada.',
-      'O morto foi enterrado com o telefone no bolso, e ela tinha ligado para ele sem querer, ao sentar em cima do aparelho.',
     ],
     [
       'A voz na estrada',

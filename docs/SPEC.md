@@ -2,7 +2,7 @@
 
 | Item | Informação |
 |---|---|
-| Versão do SPEC | 1.4 |
+| Versão do SPEC | 1.5 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
 | Etapa atual | Etapa 3 – Implementação, passos 1, 2, 3 e 6 de 8 concluídos. Próximo: passo 4 (Piscadinha) |
@@ -108,7 +108,7 @@ Abre por um link, sem instalar nem criar conta.
 - **Limites:** nenhum; não usa o cadastro de jogadores.
 - **Estilo:** cena curta que parece absurda, mas faz todo sentido quando se descobre um detalhe escondido.
 - **Dificuldade:** fácil, médio ou difícil, conforme o quanto a solução é fora da caixa. Aparece em cada história e serve de filtro.
-- **Tom:** leves, sombrias, engraçadas, humor negro, trocadilhos, óbvias e inesperadas, misturadas, sem aviso e sem filtro.
+- **Tom:** leves, sombrias, engraçadas, trocadilhos, óbvias e inesperadas, misturadas, sem aviso e sem filtro.
 - **Casos reais:** fatos conferidos em fontes; a solução começa com "Caso real".
 
 ### R10 – Conteúdo
@@ -165,7 +165,7 @@ Abre por um link, sem instalar nem criar conta.
 | 30/12 | Salvar dados? | Não; só durante o uso, para não repetir palavras |
 | 30/12 | Regras das histórias? | O app mostra só enigma e solução; o grupo escolhe as regras |
 | 30/12 | Classificação das histórias? | Por dificuldade (fora da caixa), não por tom |
-| 30/12 | Variedade das histórias? | Incluir casos reais, piadas, humor negro e trocadilhos; manter as já escritas |
+| 30/12 | Variedade das histórias? | Incluir casos reais, piadas e trocadilhos, sem humor negro nem piadas sobre grupos; manter as já escritas |
 | 30/12 | Solução das histórias? | Escondida atrás do botão "Ver solução" |
 
 ## 9. Questões em aberto
