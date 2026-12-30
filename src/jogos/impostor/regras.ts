@@ -73,9 +73,9 @@ function selecionar<T extends Item>(itens: readonly T[], config: Config): T[] {
 /** Devolve o motivo de a partida não poder começar, ou null se estiver tudo certo. */
 export function validar(config: Config, totalJogadores: number, conteudo: Conteudo): string | null {
   if (totalJogadores < MINIMO_JOGADORES) return `Cadastre pelo menos ${MINIMO_JOGADORES} jogadores.`;
-  if (config.impostores < 1) return 'Escolha pelo menos 1 impostor.';
+  if (config.impostores < 1) return 'Escolha pelo menos 1 mentiroso.';
   if (config.impostores > maximoImpostores(totalJogadores)) {
-    return 'Os impostores precisam ser menos da metade do grupo.';
+    return 'Os mentirosos precisam ser menos da metade do grupo.';
   }
   if (faltaConfirmarIdade(config)) return 'Confirme que todos têm 18 anos ou mais.';
   if (config.categorias.length === 0) return 'Escolha pelo menos uma categoria.';

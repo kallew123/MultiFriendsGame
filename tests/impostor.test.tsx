@@ -133,14 +133,14 @@ describe('Impostor: telas', () => {
       expect(screen.getByText(`Passe para ${nome}`)).toBeTruthy();
       const ver = screen.getByRole('button', { name: 'Segure para ver' });
       fireEvent.pointerDown(ver);
-      if (screen.queryByText('Você é o impostor!')) avisos++;
+      if (screen.queryByText('Você é o mentiroso!')) avisos++;
       fireEvent.pointerUp(ver);
       clicar('Pronto');
     }
     expect(avisos).toBe(1);
-    expect(screen.queryByText(/^Impostor:/)).toBeNull();
+    expect(screen.queryByText(/^Mentiroso:/)).toBeNull();
     clicar('Revelar resposta');
-    expect(screen.getByText(/^Impostor:/)).toBeTruthy();
+    expect(screen.getByText(/^Mentiroso:/)).toBeTruthy();
     clicar('Jogar de novo');
     expect(screen.getByText('Passe para Ana')).toBeTruthy();
   });

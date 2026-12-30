@@ -76,7 +76,7 @@ export function OpcoesImpostor({ config, totalJogadores, aoMudar, aoComecar }: P
         </div>
       )}
       <Contador
-        nome="Impostores"
+        nome="Mentirosos"
         valor={config.impostores}
         minimo={1}
         maximo={maximoImpostores(totalJogadores)}
@@ -85,12 +85,12 @@ export function OpcoesImpostor({ config, totalJogadores, aoMudar, aoComecar }: P
       {config.modo === 'categoria' && (
         <>
           <Interruptor
-            nome="Impostor vê a categoria"
+            nome="Mentiroso vê a categoria"
             ligado={config.mostrarCategoria}
             aoMudar={(mostrarCategoria) => mudar({ mostrarCategoria })}
           />
           <Interruptor
-            nome="Impostor vê uma dica"
+            nome="Mentiroso vê uma dica"
             ligado={config.mostrarDica}
             aoMudar={(mostrarDica) => mudar({ mostrarDica })}
           />

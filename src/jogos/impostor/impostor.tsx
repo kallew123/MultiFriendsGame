@@ -56,7 +56,7 @@ export function Impostor({ jogadores }: PropsJogo) {
     return (
       <section class="passagem">
         <h2>Hora das dicas</h2>
-        <p>Cada um dá uma dica em voz alta. Depois, apontem o impostor.</p>
+        <p>Cada um dá uma dica em voz alta. Depois, apontem o mentiroso.</p>
         <button type="button" class="principal" onClick={() => setFase('resultado')}>
           Revelar resposta
         </button>
@@ -78,7 +78,7 @@ function TextoSegredo({ segredo }: { segredo: Segredo }) {
   }
   return (
     <div>
-      <strong>Você é o impostor!</strong>
+      <strong>Você é o mentiroso!</strong>
       {segredo.categoria && <p class="detalhe">Categoria: {segredo.categoria}</p>}
       {segredo.dica && (
         <p class="detalhe">
@@ -100,14 +100,14 @@ function Resultado({ partida, aoRepetir, aoMudarOpcoes }: PropsResultado) {
   return (
     <section class="passagem">
       <h2>
-        {impostores.length > 1 ? 'Impostores' : 'Impostor'}: {impostores.join(', ')}
+        {impostores.length > 1 ? 'Mentirosos' : 'Mentiroso'}: {impostores.join(', ')}
       </h2>
       <p>
         Palavra do grupo: <strong>{palavra}</strong>
       </p>
       {palavraDoImpostor && (
         <p>
-          Palavra do impostor: <strong>{palavraDoImpostor}</strong>
+          Palavra do mentiroso: <strong>{palavraDoImpostor}</strong>
         </p>
       )}
       <button type="button" class="principal" onClick={aoRepetir}>
