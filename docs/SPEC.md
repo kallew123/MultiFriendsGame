@@ -119,7 +119,7 @@ Abre por um link, sem instalar nem criar conta.
 
 ### R10 – Conteúdo
 - **Regra:** textos próprios; não copiar cartas nem marcas de jogos existentes. O usuário revisa.
-- **Quantidade mínima (v1):** 18 categorias com 60 palavras cada (ao menos 20 por dificuldade) e 4 pares por dificuldade; 40 histórias (10 por dificuldade).
+- **Quantidade mínima (v1):** 18 categorias com 60 palavras cada (ao menos 20 por dificuldade) e 30 pares cada (ao menos 10 por dificuldade); 40 histórias (10 por dificuldade).
 
 ## 6. Restrições técnicas
 - **Onde roda:** navegador de celular (Android e iPhone).

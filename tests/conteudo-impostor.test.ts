@@ -9,15 +9,16 @@ const repetidos = (textos: readonly string[]) =>
   textos.map(chave).filter((texto, i, todos) => todos.indexOf(texto) !== i);
 
 describe('Impostor: conteúdo (R10)', () => {
-  it('cada categoria tem ao menos 60 palavras, 20 por dificuldade e 4 pares por dificuldade', () => {
+  it('cada categoria tem ao menos 60 palavras, 20 por dificuldade, e 30 pares', () => {
     for (const categoria of CATEGORIAS) {
       const daCategoria = palavras.filter((item) => item.categoria === categoria);
       expect(daCategoria.length, categoria).toBeGreaterThanOrEqual(60);
+      expect(pares.filter((p) => p.categoria === categoria).length, categoria).toBeGreaterThanOrEqual(30);
       for (const dificuldade of ['normal', 'dificil'] as const) {
         const total = daCategoria.filter((item) => item.dificuldade === dificuldade).length;
         expect(total, `${categoria}, ${dificuldade}`).toBeGreaterThanOrEqual(20);
         const doPar = pares.filter((p) => p.categoria === categoria && p.dificuldade === dificuldade);
-        expect(doPar.length, `pares de ${categoria}, ${dificuldade}`).toBeGreaterThanOrEqual(4);
+        expect(doPar.length, `pares de ${categoria}, ${dificuldade}`).toBeGreaterThanOrEqual(10);
       }
     }
   });
