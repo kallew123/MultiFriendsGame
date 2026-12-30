@@ -5,7 +5,7 @@
 | Versão do SPEC | 1.6 |
 | Data | 30/12/2026 |
 | Status | Aprovado (Portão 1, 30/12/2026) |
-| Etapa atual | Etapa 3 – Implementação, passos 1, 2, 3 e 6 de 8 concluídos. Próximo: passo 4 (Piscadinha) |
+| Etapa atual | Etapa 3 – Implementação: passos 1, 2, 3 e 6 de 8 concluídos; histórias do passo 7 prontas (87), faltam palavras e pares do Impostor. Próximo: passo 4 (Piscadinha), após o usuário aprovar o teste das histórias e do Impostor |
 
 Plano de implementação: `docs/PLANO.md`.
 
